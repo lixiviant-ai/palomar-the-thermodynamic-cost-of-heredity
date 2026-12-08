@@ -676,9 +676,9 @@ noncomputable def tickMass (a : ℝ) (n : ℕ) : ℝ :=
   Real.exp (-a) * a ^ n / n.factorial
 
 /-- Iterate a good-return kernel. A missing transition ends the mission in failure. -/
-noncomputable def missionSurvival {S : Type*} [Fintype S] (K : S → S → ℝ) : ℕ → S → ℝ
-  | 0, _ => 1
-  | t + 1, x => ∑ y, K x y * missionSurvival K t y
+noncomputable def missionSurvival {S : Type*} [Fintype S] (K : S → S → ℝ) (T : ℕ) : S → ℝ :=
+  Nat.rec (motive := fun _ => S → ℝ) (fun _ => 1)
+    (fun _ previous x => ∑ y, K x y * previous y) T
 
 /-- If nonnegative failure f(n) decreases with the number of ticks and
 has mean d under a Poisson clock of mean a ≥ 0, then f(N) ≤ 2d when 2a ≤ N+1. -/

@@ -59,9 +59,9 @@ noncomputable def tickMass (a : ℝ) (n : ℕ) : ℝ :=
   Real.exp (-a) * a ^ n / n.factorial
 
 /-- Probability of completing all inspections, with missing row mass counted as failure. -/
-noncomputable def missionSurvival {S : Type*} [Fintype S] (K : S → S → ℝ) : ℕ → S → ℝ
-  | 0, _ => 1
-  | t + 1, x => ∑ y, K x y * missionSurvival K t y
+noncomputable def missionSurvival {S : Type*} [Fintype S] (K : S → S → ℝ) (T : ℕ) : S → ℝ :=
+  Nat.rec (motive := fun _ => S → ℝ) (fun _ => 1)
+    (fun _ previous x => ∑ y, K x y * previous y) T
 
 private theorem poisson_mass_mean {a : ℝ} (ha : 0 ≤ a) :
     HasSum (tickMass a) 1 ∧ HasSum (fun n : ℕ => tickMass a n * n) a := by
