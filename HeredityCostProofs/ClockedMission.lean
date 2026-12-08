@@ -111,7 +111,8 @@ private theorem survival_union {S : Type*} [Fintype S] (K : S → S → ℝ) (e 
     have h := Finset.sum_le_sum (s := Finset.univ) (fun y _ =>
       mul_le_mul_of_nonneg_left (ih y) (hK x y))
     rw [← Finset.sum_mul] at h
-    simp only [missionSurvival, Nat.cast_succ]
+    change 1 - ((t + 1 : ℕ) : ℝ) * e ≤ ∑ y, K x y * missionSurvival K t y
+    rw [Nat.cast_succ]
     nlinarith [hlo x, mul_nonneg (sub_nonneg.mpr (hhi x))
       (mul_nonneg (Nat.cast_nonneg t : 0 ≤ (t : ℝ)) he)]
 

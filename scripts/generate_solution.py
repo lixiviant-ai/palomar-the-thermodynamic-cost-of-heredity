@@ -63,6 +63,11 @@ def main() -> None:
         if name in INLINE:
             return head + INLINE[name]
         args = "".join(f" ({n} := {n})" for n in binder_names(signature))
+        if name in {"clocked_mission_budget", "clocked_neutral_comparison"}:
+            return (head + f"  have result := HeredityCostProofs.{name}{args}\n"
+                    + "  unfold HeredityCostProofs.missionSurvival at result\n"
+                    + "  unfold missionSurvival\n"
+                    + "  exact result\n")
         return head + f"  exact HeredityCostProofs.{name}{args}\n"
 
     out, count = pattern.subn(fill, src)

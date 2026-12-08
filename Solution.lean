@@ -699,7 +699,10 @@ theorem clocked_mission_budget {S : Type*} [Fintype S] (q : S → ℕ → S → 
     (hwindow : ∀ x, ∃ d ≤ e, HasSum (fun n => tickMass a n * (1 - ∑ y, q x n y)) d)
     (hbudget : (T : ℝ) * (2 * e) ≤ δ) (x : S) :
     1 - δ ≤ missionSurvival (fun u v => q u N v) T x := by
-  exact HeredityCostProofs.clocked_mission_budget (S := S) (q := q) (a := a) (e := e) (δ := δ) (N := N) (T := T) (ha := ha) (he := he) (hN := hN) (hq := hq) (hsub := hsub) (hmono := hmono) (hwindow := hwindow) (hbudget := hbudget) (x := x)
+  have result := HeredityCostProofs.clocked_mission_budget (S := S) (q := q) (a := a) (e := e) (δ := δ) (N := N) (T := T) (ha := ha) (he := he) (hN := hN) (hq := hq) (hsub := hsub) (hmono := hmono) (hwindow := hwindow) (hbudget := hbudget) (x := x)
+  unfold HeredityCostProofs.missionSurvival at result
+  unfold missionSurvival
+  exact result
 
 /-- For positive word length k and positive horizon T, charge all signed
 net fuel increments over at most N ticks per division. If every increment is at most one and b > 1,
@@ -745,7 +748,10 @@ theorem clocked_neutral_comparison {S : ℕ → Type*} [∀ M, Fintype (S M)]
         1 - δ ≤ (1 - ε) ^ (k * T) →
         Real.log (((1 - ε) / ε) / s) ≤ (s - 1) * (-Real.log Skeep) →
         1 - δ ≤ Skeep * u → (B * M : ℕ) * Real.log b / k < u * Real.log b := by
-  exact HeredityCostProofs.clocked_neutral_comparison (S := S) (q := q) (k := k) (B := B) (M₀ := M₀) (a := a) (A := A) (c := c) (δ := δ) (b := b) (s := s) (hk := hk) (ha := ha) (hB := hB) (hA := hA) (hc := hc) (hd := hd) (hd' := hd') (hb := hb) (hs := hs) (prepared := prepared) (hq := hq) (hsub := hsub) (hmono := hmono) (hwindow := hwindow)
+  have result := HeredityCostProofs.clocked_neutral_comparison (S := S) (q := q) (k := k) (B := B) (M₀ := M₀) (a := a) (A := A) (c := c) (δ := δ) (b := b) (s := s) (hk := hk) (ha := ha) (hB := hB) (hA := hA) (hc := hc) (hd := hd) (hd' := hd') (hb := hb) (hs := hs) (prepared := prepared) (hq := hq) (hsub := hsub) (hmono := hmono) (hwindow := hwindow)
+  unfold HeredityCostProofs.missionSurvival at result
+  unfold missionSurvival
+  exact result
 
 /-! ## Section 6. Holding a bit (Theorem 13, Proposition 14, Corollary 15) -/
 
