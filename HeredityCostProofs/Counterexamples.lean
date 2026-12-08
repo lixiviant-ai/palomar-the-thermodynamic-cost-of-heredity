@@ -16,8 +16,8 @@ public import Mathlib.Tactic
 These are comparisons in fuel-molecule counts at a matched bath, with exact rational evaluations.
 
 * At `k = 40` and `ε = 10/91`, abortion needs more than 900 incorporations per faithful copy.
-* At `k = 48`, a single-step template needs more than 50 fuel molecules per bit, against
-  `M φ = 12 · 5/2 = 30` for composition.
+* At `k = 48`, aborting on error and restarting costs more than 50 incorporations per faithful
+  bit. At one fuel per incorporation this exceeds the supplied compositional cost benchmark of 30.
 * `m = 17` fair-coin carriers cannot meet `T = 1000`, `δ = 1/100`.
 -/
 
@@ -25,7 +25,9 @@ These are comparisons in fuel-molecule counts at a matched bath, with exact rati
 
 namespace HeredityCostProofs
 
-/-- Abortion witness: `((1-ε)^{-k} - 1)/ε > 900` at `k = 40`, `ε = 10/91`. -/
+/-- **40-site cost witness.** At `k = 40` and `ε = 10/91` (`s₀ = 8.1`),
+the abort-and-restart model with conditional error probability `ε` at each reached site
+costs more than 900 incorporations per faithful copy. -/
 theorem abortion_witness_k40 : (900 : ℚ) < (((91 : ℚ) / 81) ^ 40 - 1) / (10 / 91) := by
   norm_num
 
@@ -33,8 +35,13 @@ theorem abortion_witness_k40 : (900 : ℚ) < (((91 : ℚ) / 81) ^ 40 - 1) / (10 
 theorem abortion_witness_per_bit : (22 : ℚ) < (((91 : ℚ) / 81) ^ 40 - 1) / (10 / 91) / 40 := by
   norm_num
 
-/-- Single-step specificity reversal: at `k = 48` the abortion template needs more than 50
-incorporations (fuel molecules) per bit, while composition needs `M φ = 12 · 5/2 = 30`. -/
+/-- **48-site cost witness.** A single-step template aborts on the first error and
+restarts at site one, with error probability `ε = 10/91` conditional on reaching each site.
+The expected incorporation count per faithful 48-site word, divided by 48, exceeds 50.
+Charging one fuel molecule per incorporation, including those in aborted attempts, gives
+more than 50 fuel molecules per faithful bit. The supplied compositional cost benchmark
+is `M φ = 12 · (5/2) = 30` fuel molecules per bit. Compositional reliability is outside
+the scope of this comparison. -/
 theorem specificity_reversal_k48 :
     (12 : ℚ) * (5 / 2) < (((91 : ℚ) / 81) ^ 48 - 1) / (10 / 91) / 48 ∧
       (50 : ℚ) < (((91 : ℚ) / 81) ^ 48 - 1) / (10 / 91) / 48 := by

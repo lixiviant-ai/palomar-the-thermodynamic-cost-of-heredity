@@ -361,14 +361,20 @@ theorem ep_per_unit_zero {ι : Type*} (s : Finset ι) (p nu : ι → ℝ) :
     ∑ i ∈ s, p i * Real.log (1 + 0 / nu i) = 0 := by
   sorry
 
-/-- **Abortion cost.** If copying stops at the first error (error `ε ∈ (0,1)` per
-site), the expected length of an attempt divided by the success probability `(1 − ε)^k` is
-`((1 − ε)^{−k} − 1)/ε` incorporations per faithful `k`-mer. -/
+/-- **Cost per faithful copy.** Each attempt starts at the first site and aborts on the
+first error. Conditional on reaching any site, its error probability is the same `0 < ε < 1`
+on every attempt. Site `j + 1` is reached with probability `(1 − ε)^j`, and all `k` sites
+succeed with probability `(1 − ε)^k`. Dividing the expected incorporations per attempt by
+this success probability gives `((1 − ε)^(−k) − 1)/ε` incorporations per faithful copy,
+including incorporations spent on failed attempts. -/
 theorem abortion_cost_identity {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (k : ℕ) :
     (∑ j ∈ range k, (1 - ε) ^ j) / (1 - ε) ^ k = (((1 - ε) ^ k)⁻¹ - 1) / ε := by
   sorry
 
-/-- The abortion cost is at least `(e^{kε} − 1)/ε`. -/
+/-- For a length-`k` copy that aborts on the first error and restarts at site one,
+assume the error probability is `0 < ε < 1` conditional on reaching each site of each
+attempt. The expected incorporation count per faithful copy, `((1 − ε)^(−k) − 1)/ε`,
+is at least `(exp(k ε) − 1)/ε`. -/
 theorem abortion_cost_lower {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (k : ℕ) :
     (Real.exp (k * ε) - 1) / ε ≤ (((1 - ε) ^ k)⁻¹ - 1) / ε := by
   sorry
@@ -832,13 +838,19 @@ theorem reversal_length {M h m lseq f lnb k : ℝ} (hd : 0 < m * lseq * f * lnb)
     M * h < m * k * lseq * f * lnb ↔ M * h / (m * lseq * f * lnb) < k := by
   sorry
 
-/-- **Witness.** At `k = 40` and `ε = 10/91` (`s₀ = 8.1`), abortion needs more
-than 900 incorporations per faithful copy. -/
+/-- **40-site cost witness.** At `k = 40` and `ε = 10/91` (`s₀ = 8.1`),
+the abort-and-restart model with conditional error probability `ε` at each reached site
+costs more than 900 incorporations per faithful copy. -/
 theorem abortion_witness_k40 : (900 : ℚ) < (((91 : ℚ) / 81) ^ 40 - 1) / (10 / 91) := by
   sorry
 
-/-- **Witness.** At `k = 48` and `ε = 10/91`, a single-step template needs more
-than 50 fuel molecules per bit, against `M φ = 12 · 5/2 = 30` for composition. -/
+/-- **48-site cost witness.** A single-step template aborts on the first error and
+restarts at site one, with error probability `ε = 10/91` conditional on reaching each site.
+The expected incorporation count per faithful 48-site word, divided by 48, exceeds 50.
+Charging one fuel molecule per incorporation, including those in aborted attempts, gives
+more than 50 fuel molecules per faithful bit. The supplied compositional cost benchmark
+is `M φ = 12 · (5/2) = 30` fuel molecules per bit. Compositional reliability is outside
+the scope of this comparison. -/
 theorem specificity_reversal_k48 :
     (12 : ℚ) * (5 / 2) < (((91 : ℚ) / 81) ^ 48 - 1) / (10 / 91) / 48 ∧
       (50 : ℚ) < (((91 : ℚ) / 81) ^ 48 - 1) / (10 / 91) / 48 := by

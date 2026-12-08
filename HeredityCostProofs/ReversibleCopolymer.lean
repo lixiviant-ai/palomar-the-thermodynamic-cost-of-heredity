@@ -117,7 +117,12 @@ theorem abortion_attempt_sum {ε : ℝ} (hε : ε ≠ 0) (k : ℕ) :
   field_simp
   ring
 
-/-- Whole-strand abortion cost per faithful copy: `(attempt length) / (success probability)`. -/
+/-- **Cost per faithful copy.** Each attempt starts at the first site and aborts on the
+first error. Conditional on reaching any site, its error probability is the same `0 < ε < 1`
+on every attempt. Site `j + 1` is reached with probability `(1 − ε)^j`, and all `k` sites
+succeed with probability `(1 − ε)^k`. Dividing the expected incorporations per attempt by
+this success probability gives `((1 − ε)^(−k) − 1)/ε` incorporations per faithful copy,
+including incorporations spent on failed attempts. -/
 theorem abortion_cost_identity {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (k : ℕ) :
     (∑ j ∈ range k, (1 - ε) ^ j) / (1 - ε) ^ k = (((1 - ε) ^ k)⁻¹ - 1) / ε := by
   rw [abortion_attempt_sum hε.ne' k]
@@ -137,7 +142,10 @@ theorem abortion_exp_wall {ε : ℝ} (hε1 : ε < 1) (k : ℕ) :
   calc (1 - ε) ^ k ≤ Real.exp (k * -ε) := hk
     _ = Real.exp (-(k * ε)) := by ring_nf
 
-/-- Abortion cost lower bound `((1-ε)^{-k} - 1)/ε ≥ (exp(kε) - 1)/ε`. -/
+/-- For a length-`k` copy that aborts on the first error and restarts at site one,
+assume the error probability is `0 < ε < 1` conditional on reaching each site of each
+attempt. The expected incorporation count per faithful copy, `((1 − ε)^(−k) − 1)/ε`,
+is at least `(exp(k ε) − 1)/ε`. -/
 theorem abortion_cost_lower {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (k : ℕ) :
     (Real.exp (k * ε) - 1) / ε ≤ (((1 - ε) ^ k)⁻¹ - 1) / ε := by
   apply div_le_div_of_nonneg_right _ hε.le

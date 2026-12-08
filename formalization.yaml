@@ -22,24 +22,25 @@ project:
     uniqueness of the growth rate that minimizes the work, and a necessary lower bound on molecules per
     bit conditional on the companion paper’s copy-number inequality. For templates, it proves the specificity
     ceiling of the tail odds, the zero-order growth criterion, non-negative entropy production per unit,
-    the cost of aborting at the first error, a kinetic proofreading tax and fair-coin assortment bounds.
-    For a proofreading stage balanced by the same bath, it proves the sharp gain cap G*(s,b) = ((1 + √s
-    √b)/(√s + √b))² for specificity s ≥ 1 and bath ratio b ≥ 1. Under the stage’s kinetic discrimination
-    bounds, the absolute odds are at most s G* at every nonnegative lock-in speed. The package proves
-    1 ≤ G* ≤ min(s, b), G* ≤ b^((√s − 1)/(√s + 1)), the kinetic limit G* → s, and stage-count and work
-    floors near equilibrium. The stage count diverges for fixed positive target log gain. For a fixed
-    word length and risk, the companion paper supplies a fixed-time one-division return estimate on the
-    growing polarized branch. From this input we construct a compositional policy that checks both daughters
-    over T divisions with the prescribed reliability and spends at most C log T per bit per division.
-    At the same bath, a neutral binary template with independent site errors and the stated discard and
-    fuel-yield bounds eventually costs more, even after allowing for early failures. Selection has a separate
-    one-copy fidelity criterion. Other results include a holding floor ℓ (E X − E Y) log(E X/E Y) on finite
-    support for paired interconversion moves with positive aggregate fluxes. The supplied pump concentration
-    ratio tends to the bath ratio as the pump rate grows. The paper gives a separate informal argument
-    for sharpness of the dissipation floor. Lean also checks the linear crossover algebra, exact witnesses,
-    a stoichiometric floor and laboratory formulas. The continuous-time Markov processes themselves, their
-    large-copy-number limits, the tail law of the copolymer, the composition of proofreading stages, the
-    numerical optimizations and the results taken from the companion paper are outside this formalization.
+    the cost of restarting at the first error under a common conditional error probability at each reached
+    site, a kinetic proofreading tax and fair-coin assortment bounds. For a proofreading stage balanced
+    by the same bath, it proves the sharp gain cap G*(s,b) = ((1 + √s √b)/(√s + √b))² for specificity
+    s ≥ 1 and bath ratio b ≥ 1. Under the stage’s kinetic discrimination bounds, the absolute odds are
+    at most s G* at every nonnegative lock-in speed. The package proves 1 ≤ G* ≤ min(s, b), G* ≤ b^((√s
+    − 1)/(√s + 1)), the kinetic limit G* → s, and stage-count and work floors near equilibrium. The stage
+    count diverges for fixed positive target log gain. For a fixed word length and risk, the companion
+    paper supplies a fixed-time one-division return estimate on the growing polarized branch. From this
+    input we construct a compositional policy that checks both daughters over T divisions with the prescribed
+    reliability and spends at most C log T per bit per division. At the same bath, a neutral binary template
+    with independent site errors and the stated discard and fuel-yield bounds eventually costs more, even
+    after allowing for early failures. Selection has a separate one-copy fidelity criterion. Other results
+    include a holding floor ℓ (E X − E Y) log(E X/E Y) on finite support for paired interconversion moves
+    with positive aggregate fluxes. The supplied pump concentration ratio tends to the bath ratio as the
+    pump rate grows. The paper gives a separate informal argument for sharpness of the dissipation floor.
+    Lean also checks the linear crossover algebra, exact witnesses, a stoichiometric floor and laboratory
+    formulas. The continuous-time Markov processes themselves, their large-copy-number limits, the tail
+    law of the copolymer, the composition of proofreading stages, the numerical optimizations and the
+    results taken from the companion paper are outside this formalization.
   authors:
   - Michael Mislan
   license: Apache-2.0
@@ -349,13 +350,16 @@ statements:
     production per incorporated unit at zero velocity is `Σ_i p_i log(1 + 0/ν_i) = 0`.
 - name: HeredityCost.abortion_cost_identity
   paper: Theorem 5(iv)
-  informal: Abortion cost. If copying stops at the first error (error `ε ∈ (0,1)` per site), the expected
-    length of an attempt divided by the success probability `(1 − ε)^k` is `((1 − ε)^{−k} − 1)/ε` incorporations
-    per faithful `k`-mer.
+  informal: Cost per faithful copy. Each attempt starts at the first site and aborts on the first error.
+    Conditional on reaching any site, its error probability is the same `0 < ε < 1` on every attempt.
+    Site `j + 1` is reached with probability `(1 − ε)^j`, and all `k` sites succeed with probability `(1
+    − ε)^k`. Dividing the expected incorporations per attempt by this success probability gives `((1 −
+    ε)^(−k) − 1)/ε` incorporations per faithful copy, including incorporations spent on failed attempts.
 - name: HeredityCost.abortion_cost_lower
   paper: Theorem 5(iv)
-  informal: For error `0 < ε < 1` and every length `k`, the abortion cost `((1 − ε)^(−k) − 1)/ε` is at
-    least `(e^(kε) − 1)/ε`.
+  informal: For a length-`k` copy that aborts on the first error and restarts at site one, assume the
+    error probability is `0 < ε < 1` conditional on reaching each site of each attempt. The expected incorporation
+    count per faithful copy, `((1 − ε)^(−k) − 1)/ε`, is at least `(exp(k ε) − 1)/ε`.
 - name: HeredityCost.discard_stage_gain
   paper: Theorem 6
   informal: A discard stage that loses correct monomers with probability `x ∈ [0, 1)` and discards wrong
@@ -612,12 +616,17 @@ statements:
     `M h` exactly when `k > M h/(m ℓ_seq f log b)`.
 - name: HeredityCost.abortion_witness_k40
   paper: Corollary 15(a)
-  informal: Witness. At `k = 40` and `ε = 10/91` (`s₀ = 8.1`), abortion needs more than 900 incorporations
-    per faithful copy.
+  informal: 40-site cost witness. At `k = 40` and `ε = 10/91` (`s₀ = 8.1`), the abort-and-restart model
+    with conditional error probability `ε` at each reached site costs more than 900 incorporations per
+    faithful copy.
 - name: HeredityCost.specificity_reversal_k48
   paper: Corollary 15(b)
-  informal: Witness. At `k = 48` and `ε = 10/91`, a single-step template needs more than 50 fuel molecules
-    per bit, against `M φ = 12 · 5/2 = 30` for composition.
+  informal: 48-site cost witness. A single-step template aborts on the first error and restarts at site
+    one, with error probability `ε = 10/91` conditional on reaching each site. The expected incorporation
+    count per faithful 48-site word, divided by 48, exceeds 50. Charging one fuel molecule per incorporation,
+    including those in aborted attempts, gives more than 50 fuel molecules per faithful bit. The supplied
+    compositional cost benchmark is `M φ = 12 · (5/2) = 30` fuel molecules per bit. Compositional reliability
+    is outside the scope of this comparison.
 - name: HeredityCost.fair_coin_m17_fails
   paper: Corollary 15(c)
   informal: 'Witness. `m = 17` fair-coin carriers fail `T = 1000` divisions at `δ = 1/100`: `(1 − 2^{−16})^{1000}
