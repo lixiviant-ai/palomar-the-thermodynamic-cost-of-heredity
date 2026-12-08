@@ -3,7 +3,7 @@ project:
   name: The Thermodynamic Cost of Heredity
   description: Building on the compositional genomes proposed by Segré, Ben-Eli and Lancet (2000), we
     ask when copying a sequence costs less free energy than passing the same information through molecular
-    composition over successive divisions. This Lean package proves 95 results that bound the dissipation
+    composition over successive divisions. This Lean package proves 101 results that bound the dissipation
     of two kinds of molecular memory driven by one fuel bath, in which fuel and waste are held at activity
     ratio b. A compositional memory keeps a bit as an excess of one species over another in a reversible
     autocatalytic network. A sequence memory copies a template monomer by monomer, possibly with proofreading.
@@ -21,13 +21,18 @@ project:
     balanced by the same bath, it proves the sharp gain cap G*(s,b) = ((1 + √s √b)/(√s + √b))² for specificity
     s ≥ 1 and bath ratio b ≥ 1. Under the stage’s kinetic discrimination bounds, the absolute odds are
     at most s G* at every nonnegative lock-in speed. The package proves 1 ≤ G* ≤ min(s, b), G* ≤ b^((√s
-    − 1)/(√s + 1)), the kinetic limit G* → s, and stage-count and work floors near equilibrium. It also
-    proves the horizon dichotomy between neutral transmission and selection, a holding floor ℓ (E X −
-    E Y) log(E X/E Y) for interconverting species on finite support with paired forward and reverse moves,
-    the sharpness of that floor, the linear crossover algebra, exact witnesses, a stoichiometric floor
-    and laboratory formulas. The continuous-time Markov processes themselves, their large-copy-number
-    limits, the tail law of the copolymer, the composition of proofreading stages, the numerical optimizations
-    and the results taken from the companion paper are outside this formalization.
+    − 1)/(√s + 1)), the kinetic limit G* → s, and stage-count and work floors near equilibrium. For a
+    fixed word length and risk, the companion paper supplies a fixed-time one-division return estimate
+    on the growing polarized branch. From this input we construct a compositional policy that checks both
+    daughters over T divisions with the prescribed reliability and spends at most C log T per bit per
+    division. At the same bath, a neutral binary template with independent site errors and the stated
+    discard and fuel-yield bounds eventually costs more, even after allowing for early failures. Selection
+    has a separate one-copy fidelity criterion. Other results include a holding floor ℓ (E X − E Y) log(E
+    X/E Y) for interconverting species on finite support with paired forward and reverse moves, the sharpness
+    of that floor, the linear crossover algebra, exact witnesses, a stoichiometric floor and laboratory
+    formulas. The continuous-time Markov processes themselves, their large-copy-number limits, the tail
+    law of the copolymer, the composition of proofreading stages, the numerical optimizations and the
+    results taken from the companion paper are outside this formalization.
   authors:
   - Michael Mislan
   license: Apache-2.0
@@ -115,7 +120,8 @@ sources:
   type: paper
   relationship: background
   id: https://hexagonmath.org/2612.00580v1
-  location: Hexagon 2612.00580v1 (2026), Sections 2 and 3, especially Theorem 2(iii)
+  location: Hexagon 2612.00580v1 (2026), Sections 2 and 3, Theorem 2(ii–iii), Appendix B, Proposition
+    B.3 (fixed-time return proof)
   note: Introduces the compositional reaction network with a maintained fuel bath that the present paper
     prices.
 status:
@@ -134,10 +140,12 @@ automation:
   - method: agent
     models:
     - Claude
+    - OpenAI Codex
     tool_setup: 'Claude (Anthropic) in Claude Code, under the direction of Michael Mislan: the research,
       the Lean 4.30 proofs, their port to Lean 4.35, the paper and this release package.'
-  notes: Michael Mislan directed the work. Claude wrote the proofs, the paper and the package. All Lean
-    proofs were compiled with warnings as errors in Lean 4.30 and again in this Lean 4.35 package.
+  notes: Michael Mislan directed the work. Claude developed the original proofs, paper and package. OpenAI
+    Codex developed the finite-budget neutral mission comparison and revised the manuscript and registry
+    metadata.
 review:
   status: unchecked
   notes: No human review of the formal statements or of the paper had been completed when this file was
@@ -150,13 +158,16 @@ fidelity:
     h(ℓ p + 1)/(h − 1)); their derivation from the fluid equations is a remark. Theorem 3(iv) states existence
     and uniqueness of the minimizing growth rate (`unique_optimal_growth`). Theorem 4 states the necessary
     number of molecules per bit, and takes as a hypothesis the mission bound k T 2^(−(2M + 1/k)) ≤ −log(1
-    − δ) of the companion paper (its Theorem 2(iii), for 0 < δ ≤ 1/2); the large-copy-number work bound
-    and its construction are remarks. Bennett''s tail law defines the tail probabilities of Theorem 5
-    and Hopfield''s ideal-stage odds are a cited remark; Theorem 5(iii) includes that the entropy production
-    per unit is zero at v = 0. Theorem 10 states the hypotheses of `stage_odds_any_speed`: k_c ≤ s₀ k_w,
-    K_c ≤ s₀ K_w and t_c ≤ t_w ≤ s₀ t_c. Theorem 11 takes the multiplicative composition of stages as
-    a hypothesis. The selection odds of Section 8 are stated as the bracket L/log σ − 1 ≤ X needed and
-    X ≥ L/log σ sufficient. Decimal values, tables and figures are numerical.'
+    − δ) of the companion paper (its Theorem 2(iii), for 0 < δ ≤ 1/2); the large-copy-number fluid work
+    coefficient is a remark. Theorem 12(iii) separately constructs a finite-budget policy from the companion''s
+    one-cycle fixed-time return estimate. Both architectures use net fuel work per scheduled bit per division,
+    with one paid fuel per template attempt and zero charge after a mission stops. Bennett''s tail law
+    defines the tail probabilities of Theorem 5 and Hopfield''s ideal-stage odds are a cited remark; Theorem
+    5(iii) includes that the entropy production per unit is zero at v = 0. Theorem 10 states the hypotheses
+    of `stage_odds_any_speed`: k_c ≤ s₀ k_w, K_c ≤ s₀ K_w and t_c ≤ t_w ≤ s₀ t_c. Theorem 11 takes the
+    multiplicative composition of stages as a hypothesis. The selection odds of Section 8 are stated as
+    the bracket L/log σ − 1 ≤ X needed and X ≥ L/log σ sufficient. Decimal values, tables and figures
+    are numerical.'
 what_is_not_formalized:
 - 'The continuous-time Markov chains themselves: the joint count process, the compartment division, and
   the template and proofreading kinetics. Lean proves the identities and inequalities for their rates,
@@ -169,8 +180,10 @@ what_is_not_formalized:
 - The mission bound k T 2^(−(2M + 1/k)) ≤ −log(1 − δ) for T divisions and 0 < δ ≤ 1/2, which Theorem 4
   takes from the companion paper (its Theorem 2(iii)) as a hypothesis. That paper proves the underlying
   success bound for its stochastic model, and its Lean package derives this inequality from it (`copy_lower_bound`).
-- The expected-work bound of a mission in the large-copy-number limit and the construction that attains
-  it (remarks after Theorem 4). Lean proves the necessary copy number `mission_copy_necessity`.
+- The fluid coefficient for expected work (remark after Theorem 4) and the numerical crossover times.
+  Theorem 12(iii) instead bounds finite-copy work on every capped trace. The uniformization of the physical
+  count process and its fixed-time, one-cycle return estimate on the growing polarized branch (companion
+  Proposition B.3, proof) supply the probabilistic inputs to the compared kernel theorem.
 - The least work at a required contrast (Table 2), which is a numerical optimum.
 - 'Bennett''s tail law: the copied sequence is independent and identically distributed when removal depends
   only on the terminal monomer (paragraph before Theorem 5 and Appendix C).'
@@ -494,13 +507,48 @@ statements:
     With `L = −log(1 − δ)` this is the odds that neutral transmission of `N` sites at risk `δ` requires.
 - name: HeredityCost.neutral_template_work_dominates
   paper: Theorem 12(i)
-  informal: Composition wins long neutral horizons. Fix `k, L > 0`, `s₀ > 1`, `b > 1` and any `C`. For
-    all large `T`, every odds `X ≥ kT/L − 1` makes the kinetic-tax work `log b · (X/s₀)^{1/(s₀−1)}` exceed
-    `C log T`. Composition's mission cost is of order `log(kT/δ)`.
+  informal: Template work envelope. Fix `k, L > 0`, `s₀ > 1`, `b > 1` and any `C`. For all large `T`,
+    every odds `X ≥ kT/L − 1` makes the kinetic-tax work `log b · (X/s₀)^{1/(s₀−1)}` exceed `C log T`.
 - name: HeredityCost.selected_fidelity_suffices
   paper: Theorem 12(ii)
   informal: If `ε ≤ 1` and `k ε ≤ 1 − q*`, then a `k`-site word is copied without error with probability
     `(1 − ε)^k ≥ q*`. The requirement does not depend on the number of divisions `T`.
+- name: HeredityCost.shared_clock_rate
+  paper: Theorem 12(iii), Appendix D, proposal rate
+  informal: For positive integers k and M, a positive total count n ≤ 2kM and pressure D > 0, take nonnegative
+    counts summing to n and nonnegative rates b, ℓ, h. Summing the forward and reverse event rates gives
+    the displayed upper bound, linear in M at fixed k and chemistry.
+- name: HeredityCost.tick_cutoff_failure
+  paper: Theorem 12(iii), Appendix D, deterministic cutoff
+  informal: If nonnegative failure f(n) decreases with the number of ticks and has mean d under a Poisson
+    clock of mean a ≥ 0, then f(N) ≤ 2d when 2a ≤ N+1.
+- name: HeredityCost.clocked_mission_budget
+  paper: Theorem 12(iii), Appendix D, successive returns
+  informal: q(x,n,y) is the joint mass of a successful two-sister return by n ticks with tracked newborn
+    y. Suppose its rows are nonnegative, have mass at most one, and gain mass with n. From each prepared
+    x the one-cycle failure averaged over a Poisson clock of mean a ≥ 0 is at most e ≥ 0. If 2a ≤ N+1
+    and 2Te ≤ δ, the N-tick policy survives T divisions from x with probability at least 1−δ. Successive
+    divisions need no independence assumption.
+- name: HeredityCost.tick_trace_work
+  paper: Theorem 12(iii), Appendix D, fuel accounting
+  informal: For positive word length k and positive horizon T, charge all signed net fuel increments over
+    at most N ticks per division. If every increment is at most one and b > 1, the work in units of kBT
+    per scheduled bit per division is at most N log(b)/k. Pad stopped or failed traces with zeros.
+- name: HeredityCost.discard_mission_price
+  paper: Theorem 12(iii), Appendix D, template accounting
+  informal: At s,b > 1, gain G > 0, correct-unit survival S > 0 and δ ≤ 1, assume the discard tax log
+    G ≤ (s−1)(−log S) and delivered yield 1−δ ≤ S u for u paid attempts per scheduled bit. Then u log
+    b ≥ (1−δ) log(b) G^(1/(s−1)).
+- name: HeredityCost.clocked_neutral_comparison
+  paper: Theorem 12(iii)
+  informal: Fix k ≥ 1, 0 < δ < 1, b,s > 1, A,c > 0 and 0 ≤ 2a ≤ B. Assume nonempty finite prepared states
+    for M ≥ M₀, and nonnegative good-return kernels with nondecreasing row masses at most one. From every
+    prepared state the one-cycle failure averaged over a Poisson clock of mean aM is at most A exp(−cM).
+    For all sufficiently large integer T there is a copy number M ≥ M₀ for which the BM-tick policy succeeds
+    for T divisions with probability at least 1−δ from every prepared state. Its budget BM log(b)/k is
+    at most C log T for a fixed C. It is strictly below u log(b) for every template with per-site error
+    0 < ε < 1 meeting (1−ε)^(kT) ≥ 1−δ, correct survival S > 0, log(((1−ε)/ε)/s) ≤ (s−1)(−log S), and
+    yield S u ≥ 1−δ. Both budgets count fuel per scheduled binary bit per division, including failures.
 - name: HeredityCost.mirror_floor
   paper: Theorem 13
   informal: For positive `a_i, b_i` on a finite non-empty set, `Σ (a_i − b_i) log(a_i/b_i) ≥ (A − B) log(A/B)`

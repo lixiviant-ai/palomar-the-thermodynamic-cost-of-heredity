@@ -38,7 +38,8 @@ The seven sections follow the paper.
 * Section 4, *proofreading at finite fuel affinity*: the balanced proofreading stage, its
   sharp cap `G*(s, b) = ((1 + √s √b)/(√s + √b))²`, the properties of the cap, finite speed,
   and the stage-count and work floors.
-* Section 5, *the horizon*: neutral transmission against transmission under selection.
+* Section 5, *the horizon*: a fuel-budgeted compositional mission and a neutral
+  discard-template lower bound at the same risk. Selection has a separate one-copy criterion.
 * Section 6, *holding a bit*: the holding floor for any network, its sharpness, the
   crossover algebra and exact witnesses.
 * Section 7, *laboratory formulas*: Eigen's length, the odds that selection requires and
@@ -54,8 +55,9 @@ The following parts of the paper are not formalized:
 * the tail law of the copolymer: the copied sequence is independent and identically
   distributed when removal depends only on the terminal monomer;
 * the ensemble ledger for unbounded stopping times;
-* the expected-work bound of the mission in the large-copy-number limit, and its
-  construction;
+* the companion's fixed-time, one-division return estimate for prepared newborns.
+  Section 5 takes this as input and constructs the finite-budget mission;
+  the finer fluid work coefficient remains outside Lean;
 * the least work at a required contrast, which is a numerical optimum;
 * the composition of proofreading stages. The stage-count and work floors take as a
   hypothesis that `n` stages reach odds at most `s₀ G*^n`.
@@ -622,10 +624,9 @@ theorem neutral_odds_lower {ε L N : ℝ} (hε0 : 0 < ε) (hL : 0 < L) (h : N * 
     N / L - 1 ≤ (1 - ε) / ε := by
   sorry
 
-/-- **Composition wins long neutral horizons.** Fix `k, L > 0`, `s₀ > 1`,
+/-- **Template work envelope.** Fix `k, L > 0`, `s₀ > 1`,
 `b > 1` and any `C`. For all large `T`, every odds `X ≥ kT/L − 1` makes the kinetic-tax work
-`log b · (X/s₀)^{1/(s₀−1)}` exceed `C log T`. Composition's mission cost is of order
-`log(kT/δ)`. -/
+`log b · (X/s₀)^{1/(s₀−1)}` exceed `C log T`. -/
 theorem neutral_template_work_dominates {k L s0 b C : ℝ} (hk : 0 < k) (hL : 0 < L)
     (hs : 1 < s0) (hb : 1 < b) :
     ∀ᶠ T in atTop, ∀ X : ℝ, k * T / L - 1 ≤ X →
@@ -636,6 +637,95 @@ theorem neutral_template_work_dominates {k L s0 b C : ℝ} (hk : 0 < k) (hL : 0 
 faithful with probability at least `q*`. The requirement does not depend on `T`. -/
 theorem selected_fidelity_suffices {ε q : ℝ} (k : ℕ) (hε1 : ε ≤ 1)
     (h : k * ε ≤ 1 - q) : q ≤ (1 - ε) ^ k := by
+  sorry
+
+/-- For positive integers k and M, a positive total count n ≤ 2kM and pressure D > 0,
+take nonnegative counts summing to n and nonnegative rates b, ℓ, h. Summing the forward and reverse
+event rates gives the displayed upper bound, linear in M at fixed k and chemistry. -/
+theorem shared_clock_rate (k M : ℕ) (n D b ℓ h : ℝ) (x y : Fin k → ℝ)
+    (hk : 0 < k) (hM : 0 < M) (hn : 0 < n) (hD : 0 < D)
+    (hb : 0 ≤ b) (hℓ : 0 ≤ ℓ) (hh : 0 ≤ h)
+    (hx : ∀ i, 0 ≤ x i) (hy : ∀ i, 0 ≤ y i)
+    (htot : ∑ i, (x i + y i) = n) (hstop : n ≤ 2 * k * M) :
+    (b + ℓ) * n + D / n * (∑ i, (x i * (x i - 1) + y i * (y i - 1) + h * x i * y i)) +
+      k * h * (n + 1) / D ≤
+      (2 * k * (b + ℓ + (1 + h) * D) + 3 * (k : ℝ) ^ 2 * h / D) * M := by
+  sorry
+
+/-- Mass at n of a Poisson proposal clock with mean a ≥ 0. -/
+noncomputable def tickMass (a : ℝ) (n : ℕ) : ℝ :=
+  Real.exp (-a) * a ^ n / n.factorial
+
+/-- Iterate a good-return kernel. A missing transition ends the mission in failure. -/
+noncomputable def missionSurvival {S : Type*} [Fintype S] (K : S → S → ℝ) : ℕ → S → ℝ
+  | 0, _ => 1
+  | t + 1, x => ∑ y, K x y * missionSurvival K t y
+
+/-- If nonnegative failure f(n) decreases with the number of ticks and
+has mean d under a Poisson clock of mean a ≥ 0, then f(N) ≤ 2d when 2a ≤ N+1. -/
+theorem tick_cutoff_failure (f : ℕ → ℝ) (a d : ℝ) (N : ℕ)
+    (ha : 0 ≤ a) (hN : 2 * a ≤ N + 1) (hf : ∀ n, 0 ≤ f n) (hm : Antitone f)
+    (havg : HasSum (fun n => tickMass a n * f n) d) : f N ≤ 2 * d := by
+  sorry
+
+/-- q(x,n,y) is the joint mass of a successful two-sister return by n
+ticks with tracked newborn y. Suppose its rows are nonnegative, have mass at most one, and gain mass
+with n. From each prepared x the one-cycle failure averaged over a Poisson clock of mean a ≥ 0
+is at most e ≥ 0. If 2a ≤ N+1 and 2Te ≤ δ, the N-tick policy survives T divisions from x with
+probability at least 1−δ. Successive divisions need no independence assumption. -/
+theorem clocked_mission_budget {S : Type*} [Fintype S] (q : S → ℕ → S → ℝ)
+    (a e δ : ℝ) (N T : ℕ) (ha : 0 ≤ a) (he : 0 ≤ e) (hN : 2 * a ≤ (N : ℝ) + 1)
+    (hq : ∀ x n y, 0 ≤ q x n y) (hsub : ∀ x n, ∑ y, q x n y ≤ 1)
+    (hmono : ∀ x, Monotone (fun n => ∑ y, q x n y))
+    (hwindow : ∀ x, ∃ d ≤ e, HasSum (fun n => tickMass a n * (1 - ∑ y, q x n y)) d)
+    (hbudget : (T : ℝ) * (2 * e) ≤ δ) (x : S) :
+    1 - δ ≤ missionSurvival (fun u v => q u N v) T x := by
+  sorry
+
+/-- For positive word length k and positive horizon T, charge all signed
+net fuel increments over at most N ticks per division. If every increment is at most one and b > 1,
+the work in units of kBT per scheduled bit per division is at most N log(b)/k. Pad stopped or failed
+traces with zeros. -/
+theorem tick_trace_work (T N k : ℕ) (b : ℝ) (hT : 0 < T) (hk : 0 < k) (hb : 1 < b)
+    (fuel : Fin T → Fin N → ℝ) (hcharge : ∀ t j, fuel t j ≤ 1) :
+    (∑ t, ∑ j, fuel t j) * Real.log b / (k * T) ≤ N * Real.log b / k := by
+  sorry
+
+/-- At s,b > 1, gain G > 0, correct-unit survival S > 0 and δ ≤ 1,
+assume the discard tax log G ≤ (s−1)(−log S) and delivered yield 1−δ ≤ S u for u paid
+attempts per scheduled bit. Then u log b ≥ (1−δ) log(b) G^(1/(s−1)). -/
+theorem discard_mission_price {s G S b δ u : ℝ} (hs : 1 < s) (hG : 0 < G)
+    (hS : 0 < S) (hb : 1 < b) (hδ : δ ≤ 1)
+    (hgain : Real.log G ≤ (s - 1) * (-Real.log S))
+    (hyield : 1 - δ ≤ S * u) :
+    (1 - δ) * (Real.log b * G ^ (1 / (s - 1))) ≤ u * Real.log b := by
+  sorry
+
+/-- Fix k ≥ 1, 0 < δ < 1, b,s > 1, A,c > 0 and 0 ≤ 2a ≤ B.
+Assume nonempty finite prepared states for M ≥ M₀, and nonnegative good-return kernels with
+nondecreasing row masses at most one. From every prepared state the one-cycle failure averaged
+over a Poisson clock of mean aM is at most A exp(−cM). For all sufficiently large integer T there
+is a copy number M ≥ M₀ for which the BM-tick policy succeeds for T divisions with probability
+at least 1−δ from every prepared state. Its budget BM log(b)/k is at most C log T for a fixed C.
+It is strictly below u log(b) for every template with per-site error 0 < ε < 1 meeting
+(1−ε)^(kT) ≥ 1−δ, correct survival S > 0, log(((1−ε)/ε)/s) ≤ (s−1)(−log S), and yield S u ≥ 1−δ.
+Both budgets count fuel per scheduled binary bit per division, including failures. -/
+theorem clocked_neutral_comparison {S : ℕ → Type*} [∀ M, Fintype (S M)]
+    (q : (M : ℕ) → S M → ℕ → S M → ℝ) (k B M₀ : ℕ) (a A c δ b s : ℝ)
+    (hk : 0 < k) (ha : 0 ≤ a) (hB : 2 * a ≤ B) (hA : 0 < A) (hc : 0 < c)
+    (hd : 0 < δ) (hd' : δ < 1) (hb : 1 < b) (hs : 1 < s)
+    (prepared : ∀ M ≥ M₀, Nonempty (S M))
+    (hq : ∀ M x n y, 0 ≤ q M x n y) (hsub : ∀ M x n, ∑ y, q M x n y ≤ 1)
+    (hmono : ∀ M x, Monotone (fun n => ∑ y, q M x n y))
+    (hwindow : ∀ M ≥ M₀, ∀ x, ∃ d ≤ A * Real.exp (-c * M),
+      HasSum (fun n => tickMass (a * M) n * (1 - ∑ y, q M x n y)) d) :
+    ∃ C : ℝ, ∀ᶠ T : ℕ in Filter.atTop, ∃ M ≥ M₀, Nonempty (S M) ∧
+      (∀ x, 1 - δ ≤ missionSurvival (fun u v => q M u (B * M) v) T x) ∧
+      (B * M : ℕ) * Real.log b / k ≤ C * Real.log T ∧
+      ∀ ε Skeep u : ℝ, 0 < ε → ε < 1 → 0 < Skeep →
+        1 - δ ≤ (1 - ε) ^ (k * T) →
+        Real.log (((1 - ε) / ε) / s) ≤ (s - 1) * (-Real.log Skeep) →
+        1 - δ ≤ Skeep * u → (B * M : ℕ) * Real.log b / k < u * Real.log b := by
   sorry
 
 /-! ## Section 6. Holding a bit (Theorem 13, Proposition 14, Corollary 15) -/

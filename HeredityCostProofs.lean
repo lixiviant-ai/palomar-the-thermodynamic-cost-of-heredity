@@ -11,6 +11,7 @@ public import HeredityCostProofs.BalancedStage
 public import HeredityCostProofs.LedgerExtensions
 public import HeredityCostProofs.WorkMinimizer
 public import HeredityCostProofs.ModelSteps
+public import HeredityCostProofs.ClockedMission
 
 /-!
 # HeredityCostProofs

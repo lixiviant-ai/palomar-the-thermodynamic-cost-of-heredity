@@ -15,7 +15,7 @@ from pathlib import Path
 PKG = Path(__file__).resolve().parents[1]
 MODULES = ["LedgerBalance", "CompositionalFloor", "ReversibleCopolymer", "AssortmentEntropy",
            "CrossoverPhase", "Counterexamples", "ProofreadingDuality", "BalancedStage",
-           "LedgerExtensions", "WorkMinimizer", "ModelSteps"]
+           "LedgerExtensions", "WorkMinimizer", "ModelSteps", "ClockedMission"]
 
 INLINE = {
     "path_mass": """  induction L with
