@@ -1,0 +1,587 @@
+version: v0.4
+project:
+  name: The Thermodynamic Cost of Heredity
+  description: Building on the compositional genomes proposed by Segré, Ben-Eli and Lancet (2000), we
+    ask when copying a sequence costs less free energy than passing the same information through molecular
+    composition over successive divisions. This Lean package proves 95 results that bound the dissipation
+    of two kinds of molecular memory driven by one fuel bath, in which fuel and waste are held at activity
+    ratio b. A compositional memory keeps a bit as an excess of one species over another in a reversible
+    autocatalytic network. A sequence memory copies a template monomer by monomer, possibly with proofreading.
+    A unified ledger covers both. Every reaction type balances the stationary weight up to a power of
+    b, every closed cycle has rate ratio b to the power of its net fuel, entropy production along a path
+    is (log b) times the net fuel plus a boundary term, unit mass is conserved, and on a finite path law
+    the expected fuel work equals the expected entropy production plus a difference of relative entropies.
+    Each relative entropy is at least −log Z when the reference weights have total mass at most Z. For
+    composition, the package proves closed forms for the fuel per inherited molecule on the growing polarized
+    ray, its divergence in slow growth, the drive floor b > 2, existence and uniqueness of the growth
+    rate that minimizes the work, and a lower bound on molecules per bit conditional on the companion
+    paper’s copy-number inequality. For templates, it proves the specificity ceiling of the tail odds,
+    the zero-order growth criterion, non-negative entropy production per unit, the cost of aborting at
+    the first error, a kinetic proofreading tax and fair-coin assortment bounds. For a proofreading stage
+    balanced by the same bath, it proves the sharp gain cap G*(s,b) = ((1 + √s √b)/(√s + √b))² for specificity
+    s ≥ 1 and bath ratio b ≥ 1. Under the stage’s kinetic discrimination bounds, the absolute odds are
+    at most s G* at every nonnegative lock-in speed. The package proves 1 ≤ G* ≤ min(s, b), G* ≤ b^((√s
+    − 1)/(√s + 1)), the kinetic limit G* → s, and stage-count and work floors near equilibrium. It also
+    proves the horizon dichotomy between neutral transmission and selection, a holding floor ℓ (E X −
+    E Y) log(E X/E Y) for interconverting species on finite support with paired forward and reverse moves,
+    the sharpness of that floor, the linear crossover algebra, exact witnesses, a stoichiometric floor
+    and laboratory formulas. The continuous-time Markov processes themselves, their large-copy-number
+    limits, the tail law of the copolymer, the composition of proofreading stages, the numerical optimizations
+    and the results taken from the companion paper are outside this formalization.
+  authors:
+  - Michael Mislan
+  license: Apache-2.0
+  responsible_maintainers:
+  - Michael Mislan
+classification:
+  arxiv:
+  - q-bio.PE
+  - cond-mat.stat-mech
+  - physics.bio-ph
+  - q-bio.MN
+  msc2020:
+  - 92D15
+  - 82C35
+  - 80A30
+  - 92C40
+  - 60J27
+sources:
+- title: The Thermodynamic Cost of Heredity
+  authors:
+  - Michael Mislan
+  type: paper
+  relationship: formalizes
+  location: 7 December 2026 manuscript, Sections 2 to 8 and Appendix G
+  note: The manuscript states as numbered results only what this package proves, and marks the rest as
+    remarks or numerical illustrations. Appendix G maps every declaration to the paper.
+- title: 'Compositional genomes: Prebiotic information transfer in mutually catalytic noncovalent assemblies'
+  authors:
+  - D. Segré
+  - D. Ben-Eli
+  - D. Lancet
+  type: paper
+  relationship: background
+  id: doi:10.1073/pnas.97.8.4112
+  location: PNAS 97(8), 4112–4117 (2000)
+  note: Proposes inheritance through molecular composition before sequence-based genetics. The present
+    paper asks when sequence copying is energetically cheaper.
+- title: Network theory of microscopic and macroscopic behavior of master equation systems
+  authors:
+  - J. Schnakenberg
+  type: paper
+  relationship: background
+  location: Rev. Mod. Phys. 48(4), 571–585 (1976). doi:10.1103/RevModPhys.48.571
+  note: Cycle affinities and entropy production of master equations, used in Section 1.
+- title: 'Kinetic proofreading: a new mechanism for reducing errors in biosynthetic processes requiring
+    high specificity'
+  authors:
+  - J. J. Hopfield
+  type: paper
+  relationship: background
+  location: PNAS 71(10), 4135–4139 (1974). doi:10.1073/pnas.71.10.4135
+  note: Kinetic proofreading. Its ideal-stage odds s₀^(n+1) are cited in the paper and not formalized.
+- title: Kinetic amplification of enzyme discrimination
+  authors:
+  - J. Ninio
+  type: paper
+  relationship: background
+  location: Biochimie 57(5), 587–595 (1975). doi:10.1016/S0300-9084(75)80139-8
+- title: Dissipation-error tradeoff in proofreading
+  authors:
+  - C. H. Bennett
+  type: paper
+  relationship: background
+  location: BioSystems 11(2–3), 85–91 (1979). doi:10.1016/0303-2647(79)90003-0
+  note: Copolymer tail law for terminal-dependent removal. The paper uses it to define the tail probabilities;
+    the law itself is not formalized.
+- title: Kinetic versus energetic discrimination in biological copying
+  authors:
+  - P. Sartori
+  - S. Pigolotti
+  type: paper
+  relationship: background
+  location: Phys. Rev. Lett. 110(18), 188101 (2013). doi:10.1103/PhysRevLett.110.188101
+  note: Energetic and kinetic discrimination, the context of the specificity ceiling.
+- title: Selforganization of matter and the evolution of biological macromolecules
+  authors:
+  - M. Eigen
+  type: paper
+  relationship: background
+  location: Naturwissenschaften 58(10), 465–523 (1971). doi:10.1007/BF00623322
+  note: Error threshold. `eigen_length` states the error-threshold length in the paper's notation.
+- title: From Chemical Heredity to Genetic Templates
+  authors:
+  - Michael Mislan
+  type: paper
+  relationship: background
+  id: https://hexagonmath.org/2612.00580v1
+  location: Hexagon 2612.00580v1 (2026), Sections 2 and 3, especially Theorem 2(iii)
+  note: Introduces the compositional reaction network with a maintained fuel bath that the present paper
+    prices.
+status:
+  scope: 'The paper bounds the dissipation of compositional and sequence memories modelled as continuous-time
+    Markov chains. The Lean files state and prove the exact algebraic, combinatorial and analytic facts
+    that its theorems consist of, each for the explicit quantities in the statement. They do not define
+    the Markov chains; where a theorem of the paper is about such a chain, Lean proves the identity or
+    inequality for the rates, weights or path laws that the chain supplies.
+
+    '
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude
+    tool_setup: 'Claude (Anthropic) in Claude Code, under the direction of Michael Mislan: the research,
+      the Lean 4.30 proofs, their port to Lean 4.35, the paper and this release package.'
+  notes: Michael Mislan directed the work. Claude wrote the proofs, the paper and the package. All Lean
+    proofs were compiled with warnings as errors in Lean 4.30 and again in this Lean 4.35 package.
+review:
+  status: unchecked
+  notes: No human review of the formal statements or of the paper had been completed when this file was
+    written. Michael Mislan is to review the package before registration.
+fidelity:
+  divergences: 'The Lean statements are those of the paper, with the following choices. Theorem 1(iii)
+    is the pathwise ledger Σ = (log b) J_F + log Π(x_τ) − log Π(x_0), which is `path_telescope`. Proposition
+    2 is stated for finite path laws, as in `ensemble_ledger`. Theorem 3 is stated for the polarized ray
+    given by its defining relations (s² = p a/J, fuel current b p − (p² + s²)/2, annihilation current
+    h(ℓ p + 1)/(h − 1)); their derivation from the fluid equations is a remark. Theorem 3(iv) states existence
+    and uniqueness of the minimizing growth rate (`unique_optimal_growth`). Theorem 4 states the necessary
+    number of molecules per bit, and takes as a hypothesis the mission bound k T 2^(−(2M + 1/k)) ≤ −log(1
+    − δ) of the companion paper (its Theorem 2(iii), for 0 < δ ≤ 1/2); the large-copy-number work bound
+    and its construction are remarks. Bennett''s tail law defines the tail probabilities of Theorem 5
+    and Hopfield''s ideal-stage odds are a cited remark; Theorem 5(iii) includes that the entropy production
+    per unit is zero at v = 0. Theorem 10 states the hypotheses of `stage_odds_any_speed`: k_c ≤ s₀ k_w,
+    K_c ≤ s₀ K_w and t_c ≤ t_w ≤ s₀ t_c. Theorem 11 takes the multiplicative composition of stages as
+    a hypothesis. The selection odds of Section 8 are stated as the bracket L/log σ − 1 ≤ X needed and
+    X ≥ L/log σ sufficient. Decimal values, tables and figures are numerical.'
+what_is_not_formalized:
+- 'The continuous-time Markov chains themselves: the joint count process, the compartment division, and
+  the template and proofreading kinetics. Lean proves the identities and inequalities for their rates,
+  stationary weights and finite path laws.'
+- The ensemble ledger for unbounded stopping times. Lean proves it for finite path laws (`ensemble_ledger`)
+  and the boundary bound (`relEnt_ge_neg_log`).
+- 'The large-copy-number (fluid) limit: the fluid equations, the polarized ray as their stationary solution,
+  and the transfer of the ray identities of Theorem 3 to the fuel per inherited molecule of the stochastic
+  process.'
+- The mission bound k T 2^(−(2M + 1/k)) ≤ −log(1 − δ) for T divisions and 0 < δ ≤ 1/2, which Theorem 4
+  takes from the companion paper (its Theorem 2(iii)) as a hypothesis. That paper proves the underlying
+  success bound for its stochastic model, and its Lean package derives this inequality from it (`copy_lower_bound`).
+- The expected-work bound of a mission in the large-copy-number limit and the construction that attains
+  it (remarks after Theorem 4). Lean proves the necessary copy number `mission_copy_necessity`.
+- The least work at a required contrast (Table 2), which is a numerical optimum.
+- 'Bennett''s tail law: the copied sequence is independent and identically distributed when removal depends
+  only on the terminal monomer (paragraph before Theorem 5 and Appendix C).'
+- Hopfield's ideal-stage odds s₀^(n+1) (remark after Theorem 5).
+- The composition of proofreading stages. Theorem 11 takes as a hypothesis that `n` stages reach odds
+  at most `s₀ G*^n`.
+- 'The cost lines of Proposition 14 as functions of the model: Lean proves the crossover algebra for given
+  intercepts and slopes.'
+- All simulations, figures, tables, decimal values and literature values, including the laboratory numbers
+  of Section 8.
+correspondence_to_paper: Challenge.lean has seven sections that follow the paper. Section 1 covers Theorem
+  1 and Proposition 2, Section 2 Theorems 3 and 4, Section 3 Theorems 5 and 6 and Proposition 7, Section
+  4 Theorems 8, 10 and 11 and Corollary 9, Section 5 Theorem 12, Section 6 Theorem 13, Propositions 14
+  and 16 and Corollary 15, and Section 7 the laboratory formulas of Section 8. Appendix G of the paper
+  maps every declaration to the statement it proves.
+statements:
+- name: HeredityCost.birth_balance
+  paper: Theorem 1(i)
+  informal: 'Birth `F + X → 2X`, at intensity `b x` from a state with `x ≥ 1`, against unit loss from
+    the target state, at intensity `D (x+1) x/(n+1)`. The ratio of the intensities is `b · Π(z'')/Π(z)`:
+    one fuel molecule and the weight ratio.'
+- name: HeredityCost.pairIn_balance
+  paper: Theorem 1(i)
+  informal: Pair input `2W → X + Y`, at intensity `h (n+1)/D`, against pair loss from the target state,
+    at intensity `h D (x+1)(y+1)/(n+2)`. The ratio is `Π(z')/Π(z)`, with no fuel.
+- name: HeredityCost.mirror_balance
+  paper: Theorem 1(i)
+  informal: Interconversion `X → Y` from `(x+1, y)`, at intensity `ℓ (x+1)`, against `Y → X` from `(x,
+    y+1)`, at intensity `ℓ (y+1)`. The ratio is `Π(x, y+1)/Π(x+1, y)`, with no fuel.
+- name: HeredityCost.incorporation_balance
+  paper: Theorem 1(i)
+  informal: Template incorporation, forward intensity `ν b K` and reverse intensity `ν`, multiplies the
+    template weight `P` by `K` and uses one fuel molecule. The ratio of the intensities is `b` times the
+    weight ratio.
+- name: HeredityCost.hydrolysis_balance
+  paper: Theorem 1(i)
+  informal: Hydrolysis of a strand unit, forward intensity `l` and reverse (ligation) intensity `l K`,
+    uses no fuel. The ratio equals the weight ratio `P/(P K)`.
+- name: HeredityCost.cycle_ratio_product
+  paper: Theorem 1(ii)
+  informal: Suppose every step `j` of a path of `m` steps has forward/reverse ratio `b^(dF_j) Π(z_(j+1))/Π(z_j)`
+    with non-zero weights `Π` and `b ≠ 0`, and the path closes (`Π(z_m) = Π(z_0)`). Then the product of
+    the ratios is `b` to the power of the net fuel `Σ dF_j`. In particular it is one at `b = 1`.
+- name: HeredityCost.path_telescope
+  paper: Theorem 1(iii)
+  informal: Pathwise ledger. Suppose each jump's log ratio is `c · dF_j + V(z_{j+1}) − V(z_j)`, as for
+    `c = log b` and `V = log Π`. Then the entropy production of every path of `m` jumps is `c J_F + V(z_m)
+    − V(z_0)`.
+- name: HeredityCost.path_mass
+  paper: Theorem 1(iv)
+  informal: 'On every finite sequence of reactions of the joint network, the net fuel consumed equals
+    the net built material (resident molecules plus strand units) plus the net waste released: `J_F =
+    ΔB + J_W`.'
+- name: HeredityCost.comp_waste_is_pairs
+  paper: Theorem 1(iv)
+  informal: For each of the six compositional reactions (birth, unit loss, pair loss, pair input and the
+    two interconversions), the waste change is `+2` for pair loss (annihilation), `−2` for pair input
+    and `0` otherwise. So the compositional waste current is twice the net number of annihilations.
+- name: HeredityCost.ensemble_ledger
+  paper: Proposition 2
+  informal: Let `G` be a finite set of paths with positive weights `Q`, start states `x₀`, end states
+    `x_τ`, fuel work `W` and medium entropy production `med`. Let `P₀` and `P_τ` be the (unnormalized)
+    endpoint marginals. If every path satisfies `med = W + log Π(x_τ) − log Π(x₀)` with positive weights
+    `Π`, then `Σ Q W = Σ Q (med + log P₀(x₀) − log P_τ(x_τ)) + D(P_τ‖Π) − D(P₀‖Π)`, where `D(P‖Π) = Σ
+    P log(P/Π)`. For a probability law `Q` this reads `E W = E Σ + D(P_τ‖Π) − D(P₀‖Π)`, with total entropy
+    production `Σ`.
+- name: HeredityCost.relEnt_ge_neg_log
+  paper: Proposition 2
+  informal: Boundary term. If `P` is a probability law with positive mass on a finite non-empty support
+    `A`, the weights `Π` are positive on `A`, and `Σ_A Π ≤ Z`, then `D(P‖Π) ≥ −log Z`.
+- name: HeredityCost.level_weight_sum
+  paper: Proposition 2
+  informal: For every `p` and `n`, `Σ_{x=0}^{n} n!/(x! (n − x)!) · p^(−n) = (2/p)^n`. These are the stationary
+    weights of one compositional slot on the level `x + y = n`, so the normalizer `Σ_n (2/p)^n` is finite
+    when `p > 2`.
+- name: HeredityCost.ray_jF
+  paper: Theorem 3(i)
+  informal: Fuel current on the polarized ray. The ray has total concentration `p > 0`, cooperativity
+    `h > 1` and signed concentration `s` with `s² = p a/J`, where `J = (h−1)/2` and `a = J p − 2ℓ − 2h/p`.
+    At fuel activity `b = λ + 2ℓ + p`, the fuel current `b p − (p² + s²)/2` equals `p (λ + η)`.
+- name: HeredityCost.ray_growth
+  paper: Theorem 3(i)
+  informal: 'Growth balance on the ray: the fuel current minus twice the annihilation current `h(ℓ p +
+    1)/(h − 1)` is the growth current `λ p`.'
+- name: HeredityCost.fuel_per_molecule
+  paper: Theorem 3(ii)
+  informal: 'Fuel per inherited molecule: for `p, λ > 0`, the fuel current divided by the growth current
+    is `φ = 1 + η/λ`.'
+- name: HeredityCost.phi_explicit
+  paper: Theorem 3(ii)
+  informal: 'Explicit form: `φ = 1 + 2h(ℓ + 1/p)/((h − 1) λ)` for `λ > 0`.'
+- name: HeredityCost.eta_pos
+  paper: Theorem 3(ii)
+  informal: The housekeeping rate is positive for `h > 1`, `p > 0` and `ℓ ≥ 0`, including `ℓ = 0`.
+- name: HeredityCost.phi_diverges
+  paper: Theorem 3(ii)
+  informal: Slow growth is expensive. For every bound `B > 0`, `φ > B` whenever `0 < λ < η/B`.
+- name: HeredityCost.polarization_floor
+  paper: Theorem 3(iii)
+  informal: A positive contrast (`a > 0`) with `h > 1`, `p > 0` and `ℓ ≥ 0` forces `p² > 4h/(h − 1)`.
+- name: HeredityCost.four_lt_floor
+  paper: Theorem 3(iii)
+  informal: '`4h/(h − 1) > 4` for `h > 1`, so the critical concentration exceeds two.'
+- name: HeredityCost.drive_floor
+  paper: Theorem 3(iii)
+  informal: Drive floor. On a growing polarized ray (`λ > 0`, `a > 0`, `h > 1`, `p > 0`, `ℓ ≥ 0`), the
+    fuel activity `b = λ + 2ℓ + p` exceeds two, so `log b > log 2`.
+- name: HeredityCost.K_lt_two_c
+  paper: Theorem 3(iv)
+  informal: On the polarized branch, `η < 2(2ℓ + p)`.
+- name: HeredityCost.slope_pos_at_critical
+  paper: Theorem 3(iv)
+  informal: Let `u, c > 0` and `K < 2c`. If `u(u + K) = K(u + c) L` with `L = log(u + c)`, then `2u −
+    K L > 0`. With `u = λ`, `K = η` and `c = 2ℓ + p`, the zeros of `u(u + K) − K(u + c)L` are the critical
+    points of the work `φ log b`, and `2u − K L` is the derivative of that function.
+- name: HeredityCost.unique_optimal_growth
+  paper: Theorem 3(iv)
+  informal: Unique optimal growth rate. On a polarized ray (`h > 1`, `p > 0`, `ℓ ≥ 0` and positive contrast
+    `a > 0`), the work per inherited molecule `φ log b = (1 + η/λ) log(λ + 2ℓ + p)` has exactly one minimizer
+    `λ* > 0`.
+- name: HeredityCost.ell_zero_symmetry
+  paper: Theorem 3(iv)
+  informal: At `ℓ = 0` the work per inherited molecule `(1 + C/(λ p)) log(λ + p)`, with `C = 2h/(h − 1)`,
+    is symmetric in `(λ, p)`.
+- name: HeredityCost.benchmark_eta_phi
+  paper: Section 3, benchmark
+  informal: The benchmark `h = 3`, `ℓ = 1/8`, `p = 4`, `λ = 3/4` (so `b = 5`) has `η = 9/8` and `φ = 5/2`.
+- name: HeredityCost.mission_copy_necessity
+  paper: Theorem 4
+  informal: Copy budget of a mission. If `k T 2^{−(2M + 1/k)} ≤ L` with `k, T, L > 0`, then `M ≥ (log₂(k
+    T/L) − 1/k)/2`. With `L = −log(1 − δ)` this is the minimal number of molecules per bit for a `k`-bit
+    word kept over `T` divisions at risk `δ`.
+- name: HeredityCost.tailOdds_between
+  paper: Theorem 5(i)
+  informal: Specificity ceiling. If `0 < ν_c ≤ ν_w`, `s_kin > 0` and `v ≥ 0`, the tail odds lie between
+    `s_kin` (fast copying) and `s_kin ν_w/ν_c = s_en` (slow copying).
+- name: HeredityCost.tail_log_ratio
+  paper: Theorem 5(iii)
+  informal: For `b, k, ν > 0` and `v ≥ 0`, with tail probability `p = b k/(v + ν)` and `K = k/ν`, `log(b
+    K/p) = log(1 + v/ν)`. This is the entropy produced per incorporated unit of that monomer type.
+- name: HeredityCost.zero_order_velocity_pos
+  paper: Theorem 5(ii)
+  informal: 'Zero-order growth criterion: `v = ν(b K − 1)` is positive exactly when `b K > 1`.'
+- name: HeredityCost.ep_per_unit_nonneg
+  paper: Theorem 5(iii)
+  informal: The entropy production per incorporated unit, `Σ p_σ log(1 + v/ν_σ)`, is non-negative for
+    `v ≥ 0`, `p_σ ≥ 0` and `ν_σ > 0`.
+- name: HeredityCost.ep_per_unit_zero
+  paper: Theorem 5(iii)
+  informal: 'For any finite family of weights `p_σ` and rates `ν_σ`, `Σ p_σ log(1 + 0/ν_σ) = 0`: the entropy
+    production per incorporated unit is zero at velocity `v = 0`.'
+- name: HeredityCost.abortion_cost_identity
+  paper: Theorem 5(iv)
+  informal: Abortion cost. If copying stops at the first error (error `ε ∈ (0,1)` per site), the expected
+    length of an attempt divided by the success probability `(1 − ε)^k` is `((1 − ε)^{−k} − 1)/ε` incorporations
+    per faithful `k`-mer.
+- name: HeredityCost.abortion_cost_lower
+  paper: Theorem 5(iv)
+  informal: For error `0 < ε < 1` and every length `k`, the abortion cost `((1 − ε)^(−k) − 1)/ε` is at
+    least `(e^(kε) − 1)/ε`.
+- name: HeredityCost.discard_stage_gain
+  paper: Theorem 6
+  informal: A discard stage that loses correct monomers with probability `x ∈ [0, 1)` and discards wrong
+    ones with odds at most `s₀ x/(1 − x)` has odds gain at most `(1 − x)/(1/(1 + s₀ x/(1 − x))) = 1 −
+    x + s₀ x`.
+- name: HeredityCost.discard_gain_le
+  paper: Theorem 6
+  informal: Discard-stage gain. If a stage discards correct monomers with probability `x < 1` and wrong
+    ones with probability `y < 1`, with discard odds `y/(1 − y) ≤ s₀ x/(1 − x)`, then its odds gain `(1
+    − x)/(1 − y)` is at most `1 − x + s₀ x`.
+- name: HeredityCost.proofreading_tax
+  paper: Theorem 6
+  informal: Kinetic proofreading tax. For any finite pipeline with loss probabilities `x_i ∈ [0, 1)` and
+    `s₀ ≥ 1`, `Σ log(1 − x_i + s₀ x_i) ≤ (s₀ − 1)(−log Π(1 − x_i))`.
+- name: HeredityCost.proofreading_cost_floor
+  paper: Theorem 6
+  informal: If `log G ≤ (s₀ − 1)(−log S)` with `s₀ > 1`, then `log(1/S) ≥ log G/(s₀ − 1)`. With total
+    gain `G = X/s₀` and kept fraction `S`, at least `(X/s₀)^{1/(s₀ − 1)}` correct monomers are incorporated
+    per accepted one.
+- name: HeredityCost.pipeline_cost_floor
+  paper: Theorem 6
+  informal: The tax of a whole pipeline. Take `s₀ > 1` and a finite pipeline in which stage `i` discards
+    correct monomers with probability `x_i ∈ [0, 1)` and wrong ones with probability `y_i < 1`, with `y_i/(1
+    − y_i) ≤ s₀ x_i/(1 − x_i)`. If the pipeline raises the odds from `s₀` to `X`, that is `X/s₀ = Π (1
+    − x_i)/(1 − y_i)`, then the kept fraction `S = Π (1 − x_i)` satisfies `log(1/S) ≥ log(X/s₀)/(s₀ −
+    1)`.
+- name: HeredityCost.nontrivial_split_card
+  paper: Proposition 7
+  informal: Of the `2^m` fair-coin splits of `m ≥ 1` carriers, `2^m − 2` give each daughter at least one
+    carrier.
+- name: HeredityCost.fair_coin_success
+  paper: Proposition 7
+  informal: If `m ≥ 1` indivisible carriers are split between two daughters by independent fair coins,
+    both daughters receive at least one carrier with probability `(2^m − 2)/2^m = 1 − (1/2)^(m−1)`.
+- name: HeredityCost.assortment_necessity
+  paper: Proposition 7
+  informal: Assortment necessity. If `T` independent divisions, each failing with probability `y < 1`,
+    all succeed with probability at least `1 − δ` (`δ < 1`), then `T y ≤ −log(1 − δ)`.
+- name: HeredityCost.assortment_sufficiency
+  paper: Proposition 7
+  informal: Assortment sufficiency. If `y ≤ 1` and `T y ≤ δ`, then `(1 − y)^T ≥ 1 − δ`.
+- name: HeredityCost.stage_factor_bounds
+  paper: Section 5, balanced stage
+  informal: The quasistatic stage factor `g(t) = (b + t)/(1 + t)` lies in `[1, b]` for `b ≥ 1` and `t
+    ≥ 0`.
+- name: HeredityCost.stage_factor_antitone
+  paper: Section 5, balanced stage
+  informal: '`g` is non-increasing on `t ≥ 0` for `b ≥ 1`.'
+- name: HeredityCost.sharp_cap_gap
+  paper: Theorem 8
+  informal: 'The polynomial identity behind the cap: `(1 + ac)²(1 + t)(c² + a²t) − (a + c)²(c² + t)(1
+    + a²t) = (a² − 1)(c² − 1)(at − c)²`.'
+- name: HeredityCost.sharp_stage_cap
+  paper: Theorem 8
+  informal: For `a, c ≥ 1` and `t ≥ 0`, `g(t)/g(a² t) ≤ ((1 + a c)/(a + c))²`, where `g(t) = (c² + t)/(1
+    + t)`. With `a = √s` and `c = √b` this is `g(t)/g(s t) ≤ G*(s, b)`. By `sharp_cap_gap`, equality holds
+    at `t = c/a`.
+- name: HeredityCost.sharp_stage_cap_attained
+  paper: Theorem 8
+  informal: The cap is attained. For `a, c ≥ 1`, at `t = c/a` the ratio equals `((1 + ac)/(a + c))²`.
+- name: HeredityCost.sharp_stage_cap_sb
+  paper: Theorem 8
+  informal: 'The sharp cap in the variables of the paper: for `s, b ≥ 1` and `t ≥ 0`, `((b + t)/(1 + t))/((b
+    + s t)/(1 + s t)) ≤ G*(s, b) = ((1 + √s √b)/(√s + √b))²`.'
+- name: HeredityCost.reattach_forced
+  paper: Section 5, balanced stage
+  informal: In the balanced stage, the cycle "bind fuel (rate `b k`), discard to waste (rate `d`)" against
+    "re-attach waste (rate `d⁻`), release (rate `u`)" must have rate ratio `b`, that is `(b k) d = b (d⁻
+    u)`. For `b ≠ 0` and `u ≠ 0` this forces `d⁻ = (k/u) d`.
+- name: HeredityCost.occupancy_quasistatic
+  paper: Section 5, balanced stage
+  informal: For `u > 0` and `d ≥ 0`, the occupancy `(b k + K d)/(u + d + ω)` of a bound monomer relative
+    to the empty site, with `K = k/u`, equals `K g(d/u)` at lock-in rate `ω = 0`, where `g(t) = (b + t)/(1
+    + t)`.
+- name: HeredityCost.stage_odds_quasistatic
+  paper: Theorem 8
+  informal: Take `s₀, b ≥ 1`, positive binding rates `k` and release rates `u` and non-negative discard
+    rates `d` for the correct (`c`) and wrong (`w`) monomer. Suppose the energetic discrimination satisfies
+    `K_c ≤ s₀ K_w` with `K = k/u`, and the discard discrimination satisfies `t_w ≤ s₀ t_c` with `t = d/u`.
+    Then the quasistatic (`ω = 0`) odds of the balanced stage are at most `s₀ G*(s₀, b)`, with `G*(s,
+    b) = ((1 + √s √b)/(√s + √b))²`.
+- name: HeredityCost.stage_odds_any_speed
+  paper: Theorem 10
+  informal: Take `s₀, b ≥ 1`, positive binding rates `k` and release rates `u` and non-negative discard
+    rates `d` for the correct (`c`) and wrong (`w`) monomer. Suppose `k_c ≤ s₀ k_w`, `K_c ≤ s₀ K_w` with
+    `K = k/u`, and `t_c ≤ t_w ≤ s₀ t_c` with `t = d/u`. Then at every lock-in rate `ω ≥ 0` the odds of
+    the balanced stage, `[(b k_c + K_c d_c)/(u_c + d_c + ω)] / [(b k_w + K_w d_w)/(u_w + d_w + ω)]`, are
+    at most `s₀ G*(s₀, b)` with `G*(s, b) = ((1 + √s √b)/(√s + √b))²`.
+- name: HeredityCost.finite_speed_odds
+  paper: Theorem 10
+  informal: Odds `R (D_w + ω)/(D_c + ω)` with `R ≥ 0`, `D_c > 0` and `ω ≥ 0` never exceed the larger of
+    the endpoint values `R D_w/D_c` and `R`.
+- name: HeredityCost.cap_ge_one
+  paper: Corollary 9(i)
+  informal: '`(1 + ac)/(a + c) ≥ 1` for `a, c ≥ 1`, so `G* ≥ 1`.'
+- name: HeredityCost.cap_le_affinity
+  paper: Corollary 9(i)
+  informal: '`(1 + ac)/(a + c) ≤ c` for `a, c ≥ 1`, so `G* ≤ b`.'
+- name: HeredityCost.cap_le_specificity
+  paper: Corollary 9(i)
+  informal: '`(1 + ac)/(a + c) ≤ a` for `a, c ≥ 1`, so `G* ≤ s`.'
+- name: HeredityCost.cap_at_equilibrium
+  paper: Corollary 9(i)
+  informal: At equilibrium (`c = 1`, that is `b = 1`), `(1 + a)/(a + 1) = 1`, so `G* = 1`.
+- name: HeredityCost.cap_mono
+  paper: Corollary 9(ii)
+  informal: '`(1 + ac)/(a + c)` is non-decreasing in `a ≥ 1` for `c ≥ 1`.'
+- name: HeredityCost.cap_sq_bounds
+  paper: Corollary 9(i)
+  informal: Corollary 9 for `G*` itself. For `s, b ≥ 1`, `1 ≤ G*(s, b) ≤ s`, `G*(s, b) ≤ b`, and `G*(s,
+    1) = 1`.
+- name: HeredityCost.cap_sq_gt_one
+  paper: Corollary 9(i)
+  informal: 'Away from equilibrium the cap exceeds one: `G*(s, b) > 1` for `s, b > 1`.'
+- name: HeredityCost.cap_sq_mono
+  paper: Corollary 9(ii)
+  informal: '`G*(s, b)` is non-decreasing in the specificity: `G*(s, b) ≤ G*(s'', b)` for `1 ≤ s ≤ s''`
+    and `b ≥ 1`.'
+- name: HeredityCost.cap_le_rpow
+  paper: Corollary 9(iii)
+  informal: For `s, b ≥ 1`, `G*(s, b) = ((1 + √s √b)/(√s + √b))² ≤ b^κ` with `κ = (√s − 1)/(√s + 1)`.
+- name: HeredityCost.cap_tendsto_specificity
+  paper: Corollary 9(ii)
+  informal: 'For fixed `s ≥ 1`, `G*(s, b) = ((1 + √s √b)/(√s + √b))²` tends to `s` as `b → ∞`: the cap
+    recovers the kinetic limit.'
+- name: HeredityCost.stages_needed
+  paper: Theorem 11(i)
+  informal: Stage count. If `n` stages with gain at most `G > 1` each reach `L ≤ n log G`, where `L =
+    log(X/s₀)`, then `n ≥ L/log G`.
+- name: HeredityCost.stages_diverge
+  paper: Theorem 11(i)
+  informal: If `n` stages with gain at most `G` each reach `L ≤ n log G`, where `1 < G ≤ b` and `L ≥ 0`,
+    then `n ≥ L/log b`. This lower bound diverges as `b ↓ 1`.
+- name: HeredityCost.stages_bound_tendsto
+  paper: Theorem 11(i)
+  informal: For `L > 0`, `L/log b → ∞` as `b ↓ 1`.
+- name: HeredityCost.stage_count_cap
+  paper: Theorem 11(i)
+  informal: Stage count against the cap. For `s₀, b > 1`, if `n` stages reach `L ≤ n log G*(s₀, b)`, then
+    `n ≥ L/log G*(s₀, b)` and, for `L ≥ 0`, `n ≥ L/log b`.
+- name: HeredityCost.proofreading_work_floor
+  paper: Theorem 11(ii)
+  informal: Work floor. Take `n ≥ 0` stages, each paying at least one fuel molecule (`log b`) per accepted
+    monomer, and suppose `L ≤ n log G` and `log G ≤ κ log b` with `κ > 0`. Then the work satisfies `n
+    log b ≥ L/κ`, a bound that does not depend on `b`.
+- name: HeredityCost.work_floor_cap
+  paper: Theorem 11(ii)
+  informal: Work floor against the cap. For `s₀, b > 1` and `n ≥ 0`, if `L ≤ n log G*(s₀, b)`, then `n
+    log b ≥ L/κ` with `κ = (√s₀ − 1)/(√s₀ + 1)`.
+- name: HeredityCost.unproofread_free
+  paper: Theorem 11(iii)
+  informal: '`log b → 0` as `b → 1`. Without proofreading the work per incorporated monomer is one fuel
+    molecule, `log b`, so it vanishes near equilibrium.'
+- name: HeredityCost.neutral_odds_required
+  paper: Theorem 12(i)
+  informal: Neutral transmission. If `N` copied sites with error `ε < 1` are all correct with probability
+    at least `1 − δ` (`δ < 1`), then `N ε ≤ −log(1 − δ)`.
+- name: HeredityCost.neutral_odds_lower
+  paper: Theorem 12(i)
+  informal: If `N ε ≤ L` with error `ε > 0` and `L > 0`, then the odds satisfy `(1 − ε)/ε ≥ N/L − 1`.
+    With `L = −log(1 − δ)` this is the odds that neutral transmission of `N` sites at risk `δ` requires.
+- name: HeredityCost.neutral_template_work_dominates
+  paper: Theorem 12(i)
+  informal: Composition wins long neutral horizons. Fix `k, L > 0`, `s₀ > 1`, `b > 1` and any `C`. For
+    all large `T`, every odds `X ≥ kT/L − 1` makes the kinetic-tax work `log b · (X/s₀)^{1/(s₀−1)}` exceed
+    `C log T`. Composition's mission cost is of order `log(kT/δ)`.
+- name: HeredityCost.selected_fidelity_suffices
+  paper: Theorem 12(ii)
+  informal: If `ε ≤ 1` and `k ε ≤ 1 − q*`, then a `k`-site word is copied without error with probability
+    `(1 − ε)^k ≥ q*`. The requirement does not depend on the number of divisions `T`.
+- name: HeredityCost.mirror_floor
+  paper: Theorem 13
+  informal: For positive `a_i, b_i` on a finite non-empty set, `Σ (a_i − b_i) log(a_i/b_i) ≥ (A − B) log(A/B)`
+    with `A = Σ a_i` and `B = Σ b_i`.
+- name: HeredityCost.edge_term_nonneg
+  paper: Theorem 13
+  informal: Every reversible edge contributes `(a − b) log(a/b) ≥ 0` for `a, b > 0`.
+- name: HeredityCost.partial_ep_le
+  paper: Theorem 13
+  informal: 'Restricting to a subset of the edges can only lower the entropy production: for positive
+    fluxes `a, b` on a finite edge set `E` and `F ⊆ E`, `Σ_F (a − b) log(a/b) ≤ Σ_E (a − b) log(a/b)`.'
+- name: HeredityCost.network_holding_floor
+  paper: Theorem 13
+  informal: Holding floor for any network. Take a finite support `A` with positive probabilities `P`,
+    counts `X, Y` and an interconversion move `mv`. Suppose `mv` maps the states with `X ≥ 1` one-to-one
+    onto the states with `Y ≥ 1`. Then the entropy production of the interconversion edges, with forward
+    flux `ℓ X_i P_i` and reverse flux `ℓ Y_{mv i} P_{mv i}`, is at least `ℓ (E X − E Y) log(E X/E Y)`.
+- name: HeredityCost.contrast_form
+  paper: Theorem 13
+  informal: In contrast form, with `E X = n(1 + r)/2` and `E Y = n(1 − r)/2` (`n > 0`, `r < 1`), the floor
+    `(E X − E Y) log(E X/E Y)` equals `n r log((1 + r)/(1 − r)) = 2 n r artanh r`.
+- name: HeredityCost.housekeeping_work
+  paper: Theorem 13(i)
+  informal: Fuel bound. If the work is `W = S + D₁ − D₀` (ensemble ledger), the entropy production over
+    time `τ` is `S ≥ R τ`, and `D₁ ≥ −c`, then `W ≥ R τ − D₀ − c`.
+- name: HeredityCost.zero_fuel_survival
+  paper: Theorem 13(ii)
+  informal: Without fuel (`W = 0`) and with `R > 0`, the memory lasts at most `τ ≤ (D₀ + c)/R`.
+- name: HeredityCost.pump_gap
+  paper: Theorem 13(iii)
+  informal: Sharpness. The pump `Y + F ⇌ X + W` at rate `χ > 0` with interconversion `ℓ > 0` holds `X/Y
+    = (ℓ + χ b)/(ℓ + χ)`, which falls short of `b` by `ℓ (b − 1)/(ℓ + χ)`.
+- name: HeredityCost.pump_gap_tendsto
+  paper: Theorem 13(iii)
+  informal: The shortfall `ℓ (b − 1)/(ℓ + χ)` tends to `0` as the pump rate `χ → ∞`.
+- name: HeredityCost.forced_after
+  paper: Proposition 14(i)
+  informal: Forced takeover. Cost lines `A_t + B_t τ` and `A_c + B_c τ` with `B_t < B_c` cross at `τ*
+    = (A_t − A_c)/(B_c − B_t)`. Beyond it the template is cheaper.
+- name: HeredityCost.reversal_after
+  paper: Proposition 14(ii)
+  informal: Reversal. If `B_c < B_t`, composition is cheaper for all `τ > (A_c − A_t)/(B_t − B_c)`.
+- name: HeredityCost.reversal_length
+  paper: Proposition 14(ii)
+  informal: Reversal length. With positive `m ℓ_seq f log b`, the template slope `m k ℓ_seq f log b` exceeds
+    `M h` exactly when `k > M h/(m ℓ_seq f log b)`.
+- name: HeredityCost.abortion_witness_k40
+  paper: Corollary 15(a)
+  informal: Witness. At `k = 40` and `ε = 10/91` (`s₀ = 8.1`), abortion needs more than 900 incorporations
+    per faithful copy.
+- name: HeredityCost.specificity_reversal_k48
+  paper: Corollary 15(b)
+  informal: Witness. At `k = 48` and `ε = 10/91`, a single-step template needs more than 50 fuel molecules
+    per bit, against `M φ = 12 · 5/2 = 30` for composition.
+- name: HeredityCost.fair_coin_m17_fails
+  paper: Corollary 15(c)
+  informal: 'Witness. `m = 17` fair-coin carriers fail `T = 1000` divisions at `δ = 1/100`: `(1 − 2^{−16})^{1000}
+    < 0.99`.'
+- name: HeredityCost.eigen_length
+  paper: Proposition 16(i)
+  informal: Eigen's length. A master of length `L` with selective advantage `σ > 0` and error `ε ∈ (0,
+    1)` per site survives (`σ(1 − ε)^L ≥ 1`) exactly when `L ≤ log σ/(−log(1 − ε))`.
+- name: HeredityCost.selection_odds_bracket
+  paper: Proposition 16(ii)
+  informal: Odds that selection requires. For `σ > 1`, odds `X = (1 − ε)/ε ≥ L/log σ` suffice for the
+    master to survive, and survival forces `X ≥ L/log σ − 1`.
+- name: HeredityCost.per_competitor_odds
+  paper: Section 8, dictionary
+  informal: Four letters. If the error `ε` is shared equally by three competitors, the odds against each
+    competitor are three times the aggregate odds.
+- name: HeredityCost.stoichiometric_floor
+  paper: Proposition 17(i)
+  informal: Stoichiometric floor. At steady state an active form is made at rate `J_r` and lost by decay
+    `k_d C` and by any other non-negative loss. If each reactivation uses at least one fuel molecule (`J_r
+    ≤ J_F`), then `J_F ≥ k_d C`.
+- name: HeredityCost.batch_lifetime
+  paper: Proposition 17(ii)
+  informal: A fuel stock `F₀` spent at rate at least `k_d C > 0` lasts at most `F₀/(k_d C)`.
+related_formalizations:
+- id: PALOMAR-2026-12-06-000017
+  relationship: builds-on
+  note: From Chemical Heredity to Genetic Templates, version 1. https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000017&version=1
+    Shares the compositional reaction network with a maintained fuel bath. The present package prices
+    that model. It imports no Lean code from the earlier package.
