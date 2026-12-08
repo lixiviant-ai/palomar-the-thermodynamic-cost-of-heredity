@@ -1,6 +1,7 @@
 module
 
 public import HeredityCostProofs.LedgerExtensions
+import HeredityCostProofs.ReversibleCopolymer
 import Mathlib.Probability.Distributions.Poisson.Basic
 import Mathlib.Tactic
 
