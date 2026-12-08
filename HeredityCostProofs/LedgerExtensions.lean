@@ -107,8 +107,9 @@ theorem relEnt_ge_neg_log (A : Finset S) (P Pi : S → ℝ) (hP : ∀ x ∈ A, 0
   unfold relEnt
   linarith
 
-/-- The stationary weights `n! p^{-n}/(x! y!)` of the compositional chain sum to `(2/p)^n` over
-the level `x + y = n`. -/
+/-- For dilution `p > 0` and count `n ≥ 0`, the one-slot reference weights
+`n! p^(−n)/(x! (n−x)!)` sum to `(2/p)^n` over `x + y = n`. The geometric normalizer
+`Σ_n (2/p)^n` converges for `p > 2`. -/
 theorem level_weight_sum (p : ℝ) (n : ℕ) :
     ∑ x ∈ Finset.range (n + 1),
         (n.factorial : ℝ) / ((x.factorial : ℝ) * ((n - x).factorial : ℝ)) * (p ^ n)⁻¹ =
@@ -215,8 +216,10 @@ theorem batch_lifetime {kd C F0 τ : ℝ} (hrate : 0 < kd * C) (hbudget : kd * C
   rw [le_div_iff₀ hrate]
   linarith
 
-/-- **Copy budget (necessity).** If `k T 2^{-(2M + 1/k)} ≤ L` with `k, T, L > 0`, then
-`M ≥ (log₂ (k T / L) - 1/k)/2`. With `L = -log(1-δ)` this is `M_min` of the mission theorem. -/
+/-- **Necessary copy number.** For `k, T, L > 0`, assume the companion inequality
+`k T 2^(−(2M + 1/k)) ≤ L`. Then `M ≥ (log₂(k T/L) − 1/k)/2`. With `L = −log(1 − δ)`
+and the companion's risk range `0 < δ ≤ 1/2`, this is a necessary lower bound on
+molecules per bit. Attainment at that copy number is a separate question. -/
 theorem mission_copy_necessity {k T M L : ℝ} (hk : 0 < k) (hT : 0 < T) (hL : 0 < L)
     (h : k * T * (2 : ℝ) ^ (-(2 * M + 1 / k)) ≤ L) :
     (Real.logb 2 (k * T / L) - 1 / k) / 2 ≤ M := by
@@ -346,8 +349,9 @@ theorem selection_odds_bracket {ε σ : ℝ} (L : ℕ) (hε0 : 0 < ε) (hε1 : �
     have h3 : (1 - ε) / ε = 1 / ε - 1 := by rw [sub_div, div_self hε0.ne']
     linarith
 
-/-- Four letters: if the error `ε` is shared equally by three competitors, the odds against each
-competitor are three times the aggregate odds. -/
+/-- **Four letters.** When a positive error probability `0 < ε ≤ 1` is shared equally by
+three competitors, the finite odds against each competitor are `(1 − ε)/(ε/3)`,
+three times the aggregate correct-to-error odds `(1 − ε)/ε`. -/
 theorem per_competitor_odds (ε : ℝ) : (1 - ε) / (ε / 3) = 3 * ((1 - ε) / ε) := by
   ring
 

@@ -7,32 +7,39 @@ project:
     of two kinds of molecular memory driven by one fuel bath, in which fuel and waste are held at activity
     ratio b. A compositional memory keeps a bit as an excess of one species over another in a reversible
     autocatalytic network. A sequence memory copies a template monomer by monomer, possibly with proofreading.
-    A unified ledger covers both. Every reaction type balances the stationary weight up to a power of
-    b, every closed cycle has rate ratio b to the power of its net fuel, entropy production along a path
-    is (log b) times the net fuel plus a boundary term, unit mass is conserved, and on a finite path law
-    the expected fuel work equals the expected entropy production plus a difference of relative entropies.
-    Each relative entropy is at least −log Z when the reference weights have total mass at most Z. For
-    composition, the package proves closed forms for the fuel per inherited molecule on the growing polarized
-    ray, its divergence in slow growth, the drive floor b > 2, existence and uniqueness of the growth
-    rate that minimizes the work, and a lower bound on molecules per bit conditional on the companion
-    paper’s copy-number inequality. For templates, it proves the specificity ceiling of the tail odds,
-    the zero-order growth criterion, non-negative entropy production per unit, the cost of aborting at
-    the first error, a kinetic proofreading tax and fair-coin assortment bounds. For a proofreading stage
-    balanced by the same bath, it proves the sharp gain cap G*(s,b) = ((1 + √s √b)/(√s + √b))² for specificity
-    s ≥ 1 and bath ratio b ≥ 1. Under the stage’s kinetic discrimination bounds, the absolute odds are
-    at most s G* at every nonnegative lock-in speed. The package proves 1 ≤ G* ≤ min(s, b), G* ≤ b^((√s
-    − 1)/(√s + 1)), the kinetic limit G* → s, and stage-count and work floors near equilibrium. For a
-    fixed word length and risk, the companion paper supplies a fixed-time one-division return estimate
-    on the growing polarized branch. From this input we construct a compositional policy that checks both
-    daughters over T divisions with the prescribed reliability and spends at most C log T per bit per
-    division. At the same bath, a neutral binary template with independent site errors and the stated
-    discard and fuel-yield bounds eventually costs more, even after allowing for early failures. Selection
-    has a separate one-copy fidelity criterion. Other results include a holding floor ℓ (E X − E Y) log(E
-    X/E Y) for interconverting species on finite support with paired forward and reverse moves, the sharpness
-    of that floor, the linear crossover algebra, exact witnesses, a stoichiometric floor and laboratory
-    formulas. The continuous-time Markov processes themselves, their large-copy-number limits, the tail
-    law of the copolymer, the composition of proofreading stages, the numerical optimizations and the
-    results taken from the companion paper are outside this formalization.
+    Write R for the target-to-source reference-weight ratio of each jump. The forward/reverse rate ratios
+    are bR for birth/unit loss, R for pair input/pair loss, R for X-to-Y/Y-to-X interconversion, bR for
+    template incorporation/depolymerization, and R for hydrolysis/ligation. At b = 1 these weights give
+    an equilibrium law if every edge satisfies detailed balance and their sum is finite. If each step
+    obeys the weight-ratio law, the product around a closed cycle is b raised to its net fuel use. Reattachment
+    is derived assuming balance of the proofreading cycle. For every list of encoded events, net fuel
+    consumed equals the change in built material plus net waste released. Proofreading contributes one
+    net fuel-to-waste event. The jump log-rate ratios sum to medium entropy production. Adding the initial
+    minus final log marginal probability gives total entropy production. On a finite path law, expected
+    fuel work equals expected total entropy production plus the change in relative entropy against the
+    reference weights. For composition, the package proves closed forms for the fuel per inherited molecule
+    on the growing polarized ray, its divergence in slow growth, the drive floor b > 2, existence and
+    uniqueness of the growth rate that minimizes the work, and a necessary lower bound on molecules per
+    bit conditional on the companion paper’s copy-number inequality. For templates, it proves the specificity
+    ceiling of the tail odds, the zero-order growth criterion, non-negative entropy production per unit,
+    the cost of aborting at the first error, a kinetic proofreading tax and fair-coin assortment bounds.
+    For a proofreading stage balanced by the same bath, it proves the sharp gain cap G*(s,b) = ((1 + √s
+    √b)/(√s + √b))² for specificity s ≥ 1 and bath ratio b ≥ 1. Under the stage’s kinetic discrimination
+    bounds, the absolute odds are at most s G* at every nonnegative lock-in speed. The package proves
+    1 ≤ G* ≤ min(s, b), G* ≤ b^((√s − 1)/(√s + 1)), the kinetic limit G* → s, and stage-count and work
+    floors near equilibrium. The stage count diverges for fixed positive target log gain. For a fixed
+    word length and risk, the companion paper supplies a fixed-time one-division return estimate on the
+    growing polarized branch. From this input we construct a compositional policy that checks both daughters
+    over T divisions with the prescribed reliability and spends at most C log T per bit per division.
+    At the same bath, a neutral binary template with independent site errors and the stated discard and
+    fuel-yield bounds eventually costs more, even after allowing for early failures. Selection has a separate
+    one-copy fidelity criterion. Other results include a holding floor ℓ (E X − E Y) log(E X/E Y) on finite
+    support for paired interconversion moves with positive aggregate fluxes. The supplied pump concentration
+    ratio tends to the bath ratio as the pump rate grows. The paper gives a separate informal argument
+    for sharpness of the dissipation floor. Lean also checks the linear crossover algebra, exact witnesses,
+    a stoichiometric floor and laboratory formulas. The continuous-time Markov processes themselves, their
+    large-copy-number limits, the tail law of the copolymer, the composition of proofreading stages, the
+    numerical optimizations and the results taken from the companion paper are outside this formalization.
   authors:
   - Michael Mislan
   license: Apache-2.0
@@ -152,26 +159,27 @@ review:
     written. Michael Mislan is to review the package before registration.
 fidelity:
   divergences: 'The Lean statements are those of the paper, with the following choices. Theorem 1(iii)
-    is the pathwise ledger Σ = (log b) J_F + log Π(x_τ) − log Π(x_0), which is `path_telescope`. Proposition
-    2 is stated for finite path laws, as in `ensemble_ledger`. Theorem 3 is stated for the polarized ray
-    given by its defining relations (s² = p a/J, fuel current b p − (p² + s²)/2, annihilation current
-    h(ℓ p + 1)/(h − 1)); their derivation from the fluid equations is a remark. Theorem 3(iv) states existence
-    and uniqueness of the minimizing growth rate (`unique_optimal_growth`). Theorem 4 states the necessary
-    number of molecules per bit, and takes as a hypothesis the mission bound k T 2^(−(2M + 1/k)) ≤ −log(1
-    − δ) of the companion paper (its Theorem 2(iii), for 0 < δ ≤ 1/2); the large-copy-number fluid work
-    coefficient is a remark. Theorem 12(iii) separately constructs a finite-budget policy from the companion''s
-    one-cycle fixed-time return estimate. Both architectures use net fuel work per scheduled bit per division,
-    with one paid fuel per template attempt and zero charge after a mission stops. Bennett''s tail law
-    defines the tail probabilities of Theorem 5 and Hopfield''s ideal-stage odds are a cited remark; Theorem
-    5(iii) includes that the entropy production per unit is zero at v = 0. Theorem 10 states the hypotheses
-    of `stage_odds_any_speed`: k_c ≤ s₀ k_w, K_c ≤ s₀ K_w and t_c ≤ t_w ≤ s₀ t_c. Theorem 11 takes the
-    multiplicative composition of stages as a hypothesis. The selection odds of Section 8 are stated as
-    the bracket L/log σ − 1 ≤ X needed and X ≥ L/log σ sufficient. Decimal values, tables and figures
-    are numerical.'
+    gives the pathwise medium entropy production Σ_med = (log b) J_F + log Π(x_τ) − log Π(x_0), which
+    is `path_telescope`. Proposition 2 adds log P₀(x₀) − log P_τ(x_τ) to obtain total entropy on a finite
+    path law. Theorem 3 is stated for the polarized ray given by its defining relations (s² = p a/J, fuel
+    current b p − (p² + s²)/2, annihilation current h(ℓ p + 1)/(h − 1)); their derivation from the fluid
+    equations is a remark. Theorem 3(iv) states existence and uniqueness of the minimizing growth rate
+    (`unique_optimal_growth`). Theorem 4 states the necessary number of molecules per bit, and takes as
+    a hypothesis the mission bound k T 2^(−(2M + 1/k)) ≤ −log(1 − δ) of the companion paper (its Theorem
+    2(iii), for 0 < δ ≤ 1/2); the large-copy-number fluid work coefficient is a remark. Theorem 12(iii)
+    separately constructs a finite-budget policy from the companion''s one-cycle fixed-time return estimate.
+    Both architectures use net fuel work per scheduled bit per division, with one paid fuel per template
+    attempt and zero charge after a mission stops. Bennett''s tail law defines the tail probabilities
+    of Theorem 5 and Hopfield''s ideal-stage odds are a cited remark; Theorem 5(iii) includes that the
+    entropy production per unit is zero at v = 0 for positive removal rates on the support. Theorem 10
+    states the hypotheses of `stage_odds_any_speed`: k_c ≤ s₀ k_w, K_c ≤ s₀ K_w and t_c ≤ t_w ≤ s₀ t_c.
+    Theorem 11 takes the multiplicative composition of stages as a hypothesis. The selection odds of Section
+    8 are stated as the bracket L/log σ − 1 ≤ X needed and X ≥ L/log σ sufficient. Decimal values, tables
+    and figures are numerical.'
 what_is_not_formalized:
 - 'The continuous-time Markov chains themselves: the joint count process, the compartment division, and
   the template and proofreading kinetics. Lean proves the identities and inequalities for their rates,
-  stationary weights and finite path laws.'
+  reference weights and finite path laws.'
 - The ensemble ledger for unbounded stopping times. Lean proves it for finite path laws (`ensemble_ledger`)
   and the boundary bound (`relEnt_ge_neg_log`).
 - 'The large-copy-number (fluid) limit: the fluid equations, the polarized ray as their stationary solution,
@@ -184,6 +192,8 @@ what_is_not_formalized:
   Theorem 12(iii) instead bounds finite-copy work on every capped trace. The uniformization of the physical
   count process and its fixed-time, one-cycle return estimate on the growing polarized branch (companion
   Proposition B.3, proof) supply the probabilistic inputs to the compared kernel theorem.
+- The dissipation argument for sharpness of the holding floor. The pump declarations establish the concentration-ratio
+  gap and its limit.
 - The least work at a required contrast (Table 2), which is a numerical optimum.
 - 'Bennett''s tail law: the copied sequence is independent and identically distributed when removal depends
   only on the terminal monomer (paragraph before Theorem 5 and Appendix C).'
@@ -224,19 +234,20 @@ statements:
     uses no fuel. The ratio equals the weight ratio `P/(P K)`.
 - name: HeredityCost.cycle_ratio_product
   paper: Theorem 1(ii)
-  informal: Suppose every step `j` of a path of `m` steps has forward/reverse ratio `b^(dF_j) Π(z_(j+1))/Π(z_j)`
-    with non-zero weights `Π` and `b ≠ 0`, and the path closes (`Π(z_m) = Π(z_0)`). Then the product of
-    the ratios is `b` to the power of the net fuel `Σ dF_j`. In particular it is one at `b = 1`.
+  informal: Cycle condition. For `b ≠ 0` and nonzero reference weights, suppose each step has forward/reverse
+    rate ratio `b^(dF_j) Π(z_{j+1})/Π(z_j)`. If the endpoint weights agree, the product of the ratios
+    is `b^(Σ dF_j)`. At `b = 1` that product is one.
 - name: HeredityCost.path_telescope
   paper: Theorem 1(iii)
-  informal: Pathwise ledger. Suppose each jump's log ratio is `c · dF_j + V(z_{j+1}) − V(z_j)`, as for
-    `c = log b` and `V = log Π`. Then the entropy production of every path of `m` jumps is `c J_F + V(z_m)
-    − V(z_0)`.
+  informal: Medium entropy on a path. Suppose each jump's log forward/reverse rate ratio is `c dF_j +
+    V(z_{j+1}) − V(z_j)`. Their sum over `m` jumps is `c J_F + V(z_m) − V(z_0)`. For `c = log b` and `V
+    = log Π` this is medium entropy production. Total entropy adds the endpoint marginal term `log P₀(z₀)
+    − log P_τ(z_τ)`.
 - name: HeredityCost.path_mass
   paper: Theorem 1(iv)
-  informal: 'On every finite sequence of reactions of the joint network, the net fuel consumed equals
-    the net built material (resident molecules plus strand units) plus the net waste released: `J_F =
-    ΔB + J_W`.'
+  informal: Unit-mass ledger. On every finite list of encoded `Edge` events the increments sum to `J_F
+    = ΔB + J_W`, where `ΔB` counts resident molecules and strand units. The single net proofreading event
+    has `(dF,dB,dW) = (1,0,1)`.
 - name: HeredityCost.comp_waste_is_pairs
   paper: Theorem 1(iv)
   informal: For each of the six compositional reactions (birth, unit loss, pair loss, pair input and the
@@ -256,9 +267,8 @@ statements:
     `A`, the weights `Π` are positive on `A`, and `Σ_A Π ≤ Z`, then `D(P‖Π) ≥ −log Z`.
 - name: HeredityCost.level_weight_sum
   paper: Proposition 2
-  informal: For every `p` and `n`, `Σ_{x=0}^{n} n!/(x! (n − x)!) · p^(−n) = (2/p)^n`. These are the stationary
-    weights of one compositional slot on the level `x + y = n`, so the normalizer `Σ_n (2/p)^n` is finite
-    when `p > 2`.
+  informal: For dilution `p > 0` and count `n ≥ 0`, the one-slot reference weights `n! p^(−n)/(x! (n−x)!)`
+    sum to `(2/p)^n` over `x + y = n`. The geometric normalizer `Σ_n (2/p)^n` converges for `p > 2`.
 - name: HeredityCost.ray_jF
   paper: Theorem 3(i)
   informal: Fuel current on the polarized ray. The ray has total concentration `p > 0`, cooperativity
@@ -296,9 +306,10 @@ statements:
   informal: On the polarized branch, `η < 2(2ℓ + p)`.
 - name: HeredityCost.slope_pos_at_critical
   paper: Theorem 3(iv)
-  informal: Let `u, c > 0` and `K < 2c`. If `u(u + K) = K(u + c) L` with `L = log(u + c)`, then `2u −
-    K L > 0`. With `u = λ`, `K = η` and `c = 2ℓ + p`, the zeros of `u(u + K) − K(u + c)L` are the critical
-    points of the work `φ log b`, and `2u − K L` is the derivative of that function.
+  informal: Write `u = λ`, `K = η`, `c = 2ℓ + p`. For `u, c > 0`, the work `w(u) = (1 + K/u) log(u + c)`
+    has derivative `w′(u) = F(u)/(u²(u + c))`, where `F(u) = u(u + K) − K(u + c) log(u + c)`. Critical
+    points satisfy `F(u) = 0`. At each such point with `K < 2c` the checked inequality gives `F′(u) =
+    2u − K log(u + c) > 0`.
 - name: HeredityCost.unique_optimal_growth
   paper: Theorem 3(iv)
   informal: Unique optimal growth rate. On a polarized ray (`h > 1`, `p > 0`, `ℓ ≥ 0` and positive contrast
@@ -313,9 +324,10 @@ statements:
   informal: The benchmark `h = 3`, `ℓ = 1/8`, `p = 4`, `λ = 3/4` (so `b = 5`) has `η = 9/8` and `φ = 5/2`.
 - name: HeredityCost.mission_copy_necessity
   paper: Theorem 4
-  informal: Copy budget of a mission. If `k T 2^{−(2M + 1/k)} ≤ L` with `k, T, L > 0`, then `M ≥ (log₂(k
-    T/L) − 1/k)/2`. With `L = −log(1 − δ)` this is the minimal number of molecules per bit for a `k`-bit
-    word kept over `T` divisions at risk `δ`.
+  informal: Necessary copy number. For `k, T, L > 0`, assume the companion inequality `k T 2^(−(2M + 1/k))
+    ≤ L`. Then `M ≥ (log₂(k T/L) − 1/k)/2`. With `L = −log(1 − δ)` and the companion's risk range `0 <
+    δ ≤ 1/2`, this is a necessary lower bound on molecules per bit. Attainment at that copy number is
+    a separate question.
 - name: HeredityCost.tailOdds_between
   paper: Theorem 5(i)
   informal: Specificity ceiling. If `0 < ν_c ≤ ν_w`, `s_kin > 0` and `v ≥ 0`, the tail odds lie between
@@ -333,8 +345,8 @@ statements:
     `v ≥ 0`, `p_σ ≥ 0` and `ν_σ > 0`.
 - name: HeredityCost.ep_per_unit_zero
   paper: Theorem 5(iii)
-  informal: 'For any finite family of weights `p_σ` and rates `ν_σ`, `Σ p_σ log(1 + 0/ν_σ) = 0`: the entropy
-    production per incorporated unit is zero at velocity `v = 0`.'
+  informal: For a finite distribution with strictly positive removal rate `ν_i` on its support, the entropy
+    production per incorporated unit at zero velocity is `Σ_i p_i log(1 + 0/ν_i) = 0`.
 - name: HeredityCost.abortion_cost_identity
   paper: Theorem 5(iv)
   informal: Abortion cost. If copying stops at the first error (error `ε ∈ (0,1)` per site), the expected
@@ -360,9 +372,9 @@ statements:
     `s₀ ≥ 1`, `Σ log(1 − x_i + s₀ x_i) ≤ (s₀ − 1)(−log Π(1 − x_i))`.
 - name: HeredityCost.proofreading_cost_floor
   paper: Theorem 6
-  informal: If `log G ≤ (s₀ − 1)(−log S)` with `s₀ > 1`, then `log(1/S) ≥ log G/(s₀ − 1)`. With total
-    gain `G = X/s₀` and kept fraction `S`, at least `(X/s₀)^{1/(s₀ − 1)}` correct monomers are incorporated
-    per accepted one.
+  informal: If `s₀ > 1` and `log G ≤ (s₀ − 1)(−log S)`, then `log(1/S) ≥ log G/(s₀ − 1)`. For a positive
+    kept fraction `0 < S ≤ 1` and positive gain `G = X/s₀ > 0`, the cost `1/S` in correct monomers incorporated
+    per accepted correct monomer is at least `G^(1/(s₀ − 1))`.
 - name: HeredityCost.pipeline_cost_floor
   paper: Theorem 6
   informal: The tax of a whole pipeline. Take `s₀ > 1` and a finite pipeline in which stage `i` discards
@@ -410,9 +422,9 @@ statements:
     + s t)/(1 + s t)) ≤ G*(s, b) = ((1 + √s √b)/(√s + √b))²`.'
 - name: HeredityCost.reattach_forced
   paper: Section 5, balanced stage
-  informal: In the balanced stage, the cycle "bind fuel (rate `b k`), discard to waste (rate `d`)" against
-    "re-attach waste (rate `d⁻`), release (rate `u`)" must have rate ratio `b`, that is `(b k) d = b (d⁻
-    u)`. For `b ≠ 0` and `u ≠ 0` this forces `d⁻ = (k/u) d`.
+  informal: Reattachment under cycle balance. Assume the binding/discard cycle and its reattachment/release
+    reverse obey `(b k)d = b(d⁻ u)`. With `b ≠ 0` and `u ≠ 0` this forces the reattachment rate `d⁻ =
+    (k/u)d`.
 - name: HeredityCost.occupancy_quasistatic
   paper: Section 5, balanced stage
   informal: For `u > 0` and `d ≥ 0`, the occupancy `(b k + K d)/(u + d + ω)` of a bound monomer relative
@@ -475,8 +487,8 @@ statements:
     log(X/s₀)`, then `n ≥ L/log G`.
 - name: HeredityCost.stages_diverge
   paper: Theorem 11(i)
-  informal: If `n` stages with gain at most `G` each reach `L ≤ n log G`, where `1 < G ≤ b` and `L ≥ 0`,
-    then `n ≥ L/log b`. This lower bound diverges as `b ↓ 1`.
+  informal: If `1 < G ≤ b`, `L ≥ 0` and `L ≤ n log G`, then `n ≥ L/log b`. For a fixed positive target
+    log gain `L > 0`, this lower bound tends to infinity as `b ↓ 1` (`stages_bound_tendsto`).
 - name: HeredityCost.stages_bound_tendsto
   paper: Theorem 11(i)
   informal: For `L > 0`, `L/log b → ∞` as `b ↓ 1`.
@@ -568,8 +580,9 @@ statements:
     flux `ℓ X_i P_i` and reverse flux `ℓ Y_{mv i} P_{mv i}`, is at least `ℓ (E X − E Y) log(E X/E Y)`.
 - name: HeredityCost.contrast_form
   paper: Theorem 13
-  informal: In contrast form, with `E X = n(1 + r)/2` and `E Y = n(1 − r)/2` (`n > 0`, `r < 1`), the floor
-    `(E X − E Y) log(E X/E Y)` equals `n r log((1 + r)/(1 − r)) = 2 n r artanh r`.
+  informal: For `n > 0` and `−1 < r < 1` both means `E X = n(1 + r)/2` and `E Y = n(1 − r)/2` are positive.
+    Then `(E X − E Y) log(E X/E Y) = n r log((1 + r)/(1 − r))`. In ordinary real notation the right side
+    is `2 n r artanh r`.
 - name: HeredityCost.housekeeping_work
   paper: Theorem 13(i)
   informal: Fuel bound. If the work is `W = S + D₁ − D₀` (ensemble ledger), the entropy production over
@@ -579,11 +592,13 @@ statements:
   informal: Without fuel (`W = 0`) and with `R > 0`, the memory lasts at most `τ ≤ (D₀ + c)/R`.
 - name: HeredityCost.pump_gap
   paper: Theorem 13(iii)
-  informal: Sharpness. The pump `Y + F ⇌ X + W` at rate `χ > 0` with interconversion `ℓ > 0` holds `X/Y
-    = (ℓ + χ b)/(ℓ + χ)`, which falls short of `b` by `ℓ (b − 1)/(ℓ + χ)`.
+  informal: For the supplied pump concentration ratio `X/Y = (ℓ + χ b)/(ℓ + χ)` with `ℓ, χ > 0`, the signed
+    gap `b − X/Y` equals `ℓ(b − 1)/(ℓ + χ)`.
 - name: HeredityCost.pump_gap_tendsto
   paper: Theorem 13(iii)
-  informal: The shortfall `ℓ (b − 1)/(ℓ + χ)` tends to `0` as the pump rate `χ → ∞`.
+  informal: For fixed interconversion rate `ℓ > 0` and bath ratio `b > 0`, `ℓ(b − 1)/(ℓ + χ) → 0` as the
+    pump rate `χ → ∞`. Thus the supplied concentration ratio tends to `b`. The paper's argument about
+    dissipation uses additional flux information.
 - name: HeredityCost.forced_after
   paper: Proposition 14(i)
   informal: Forced takeover. Cost lines `A_t + B_t τ` and `A_c + B_c τ` with `B_t < B_c` cross at `τ*
@@ -617,8 +632,9 @@ statements:
     master to survive, and survival forces `X ≥ L/log σ − 1`.
 - name: HeredityCost.per_competitor_odds
   paper: Section 8, dictionary
-  informal: Four letters. If the error `ε` is shared equally by three competitors, the odds against each
-    competitor are three times the aggregate odds.
+  informal: Four letters. When a positive error probability `0 < ε ≤ 1` is shared equally by three competitors,
+    the finite odds against each competitor are `(1 − ε)/(ε/3)`, three times the aggregate correct-to-error
+    odds `(1 − ε)/ε`.
 - name: HeredityCost.stoichiometric_floor
   paper: Proposition 17(i)
   informal: Stoichiometric floor. At steady state an active form is made at rate `J_r` and lost by decay

@@ -17,7 +17,7 @@ public import Mathlib.Tactic
 * The interconversion-edge floor `Σ (aᵢ − bᵢ) log (aᵢ/bᵢ) ≥ (A − B) log (A/B)`.
 * The contrast form `(X − Y) log (X/Y) = n r log ((1+r)/(1−r))`.
 * The fuel bound `W ≥ R τ − D₀ − c`, and survival without fuel `τ ≤ (D₀ + c)/R`.
-* Sharpness: the pump misses the floor ratio by `ℓ (b−1)/(ℓ+χ)`.
+* The signed gap between the bath ratio and the pump concentration ratio is `ℓ (b−1)/(ℓ+χ)`.
 * The linear crossover algebra of forced takeover and reversal.
 -/
 
@@ -86,7 +86,9 @@ end LogSum
 
 section Contrast
 
-/-- Contrast form of the floor: `X = n(1+r)/2`, `Y = n(1-r)/2`. -/
+/-- For `n > 0` and `−1 < r < 1` both means `E X = n(1 + r)/2` and `E Y = n(1 − r)/2`
+are positive. Then `(E X − E Y) log(E X/E Y) = n r log((1 + r)/(1 − r))`. In ordinary
+real notation the right side is `2 n r artanh r`. -/
 theorem contrast_form {n r : ℝ} (hn : 0 < n) (hr1 : r < 1) :
     (n * (1 + r) / 2 - n * (1 - r) / 2) * Real.log ((n * (1 + r) / 2) / (n * (1 - r) / 2)) =
       n * r * Real.log ((1 + r) / (1 - r)) := by
@@ -128,8 +130,8 @@ theorem zero_fuel_survival {S D0 D1 R τ c : ℝ} (hR : 0 < R) (hW : 0 = S + D1 
   rw [le_div_iff₀ hR]
   linarith
 
-/-- Sharpness: the pump steady state `X/Y = (ℓ + κ b)/(ℓ + κ)` is below `b` by exactly
-`ℓ (b-1)/(ℓ+κ)`, so the floor `J log (X/Y)` approaches the actual dissipation `J log b`. -/
+/-- For the supplied pump concentration ratio `X/Y = (ℓ + χ b)/(ℓ + χ)` with
+`ℓ, χ > 0`, the signed gap `b − X/Y` equals `ℓ(b − 1)/(ℓ + χ)`. -/
 theorem pump_gap {ell kappa b : ℝ} (hl : 0 < ell) (hk : 0 < kappa) :
     b - (ell + kappa * b) / (ell + kappa) = ell * (b - 1) / (ell + kappa) := by
   have hne : ell + kappa ≠ 0 := by linarith

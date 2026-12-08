@@ -18,10 +18,10 @@ public import Mathlib.Tactic
   input against pair loss, and interconversion.
 * The template edges: incorporation and hydrolysis. The template cycle "fuel → strand unit
   → waste" has rate-ratio product exactly `b`.
-* Wegscheider–Schnakenberg. Around every closed cycle the product of forward/reverse ratios
+* Wegscheider–Schnakenberg. Under the stepwise weight-ratio premise, around every closed cycle the product of forward/reverse ratios
   is `b ^ (net fuel)`. At `b = 1` every cycle is balanced.
-* Pathwise telescoping: `Σ_path = (log b) J_F + log Π(z_end) − log Π(z_start)`.
-* The unit-mass ledger `J_F = ΔB + J_W` on every path. For composition, waste is made in pairs.
+* Pathwise medium entropy: `Σ_med = (log b) J_F + log Π(z_end) − log Π(z_start)`.
+* The unit-mass ledger `J_F = ΔB + J_W` on every list of encoded events. For composition, waste is made in pairs.
 -/
 
 @[expose] public section
@@ -32,9 +32,10 @@ open Finset
 
 /-! ## Compositional edges -/
 
-/-- Equilibrium weight `Π = n! / (D^n · x! · y! · R)` of a compartment state, written for the
+/-- Driven-ledger reference weight `Π = n! / (D^n · x! · y! · R)` of a compartment state, written for the
 slot `(x, y)` that an event touches; `R > 0` is the product of `x_j! y_j!` over all other
-slots (any number `k` of slots). -/
+slots (any number `k` of slots). At `b = 1`, detailed balance for all edges and a finite
+normalizer give an equilibrium probability law. -/
 noncomputable def piC (D : ℝ) (n x y : ℕ) (R : ℝ) : ℝ :=
   (n.factorial : ℝ) / (D ^ n * ((x.factorial : ℝ) * (y.factorial : ℝ) * R))
 
@@ -140,14 +141,16 @@ theorem path_ratio_product (b : ℝ) (hb : b ≠ 0) (P : ℕ → ℝ) (hP : ∀ 
     have hm := hP m
     field_simp
 
-/-- Wegscheider–Schnakenberg: around a closed cycle the ratio product is `b ^ (net fuel)`. -/
+/-- **Cycle condition.** For `b ≠ 0` and nonzero reference weights, suppose each step has
+forward/reverse rate ratio `b^(dF_j) Π(z_{j+1})/Π(z_j)`. If the endpoint weights agree,
+the product of the ratios is `b^(Σ dF_j)`. At `b = 1` that product is one. -/
 theorem cycle_ratio_product (b : ℝ) (hb : b ≠ 0) (P : ℕ → ℝ) (hP : ∀ j, P j ≠ 0)
     (dF : ℕ → ℤ) (ratio : ℕ → ℝ)
     (h : ∀ j, ratio j = b ^ (dF j) * (P (j + 1) / P j)) (m : ℕ) (hcl : P m = P 0) :
     ∏ j ∈ range m, ratio j = b ^ (∑ j ∈ range m, dF j) := by
   rw [path_ratio_product b hb P hP dF ratio h m, hcl, div_self (hP 0), mul_one]
 
-/-- At `b = 1` every cycle is balanced (zero affinity): the process is at equilibrium. -/
+/-- At `b = 1`, assuming the stepwise law and equal endpoint weights, the cycle product is one. -/
 theorem cycle_balanced_at_one (P : ℕ → ℝ) (hP : ∀ j, P j ≠ 0) (dF : ℕ → ℤ)
     (ratio : ℕ → ℝ) (h : ∀ j, ratio j = (1 : ℝ) ^ (dF j) * (P (j + 1) / P j)) (m : ℕ)
     (hcl : P m = P 0) : ∏ j ∈ range m, ratio j = 1 := by
@@ -159,9 +162,10 @@ theorem edge_log_split (b P P' : ℝ) (hb : 0 < b) (hP : 0 < P) (hP' : 0 < P') (
   rw [Real.log_mul (zpow_pos hb dF).ne' (div_pos hP' hP).ne', Real.log_zpow,
     Real.log_div hP'.ne' hP.ne']
 
-/-- **Pathwise telescoping identity.** If each jump's log ratio is
-`ln b · dF_j + V(z_{j+1}) − V(z_j)` (with `V = ln Π`), then for every path of `m` jumps
-(any stopping rule) `Σ_path = ln b · J_F + V(z_m) − V(z_0)`. -/
+/-- **Medium entropy on a path.** Suppose each jump's log forward/reverse rate ratio is
+`c dF_j + V(z_{j+1}) − V(z_j)`. Their sum over `m` jumps is `c J_F + V(z_m) − V(z_0)`.
+For `c = log b` and `V = log Π` this is medium entropy production. Total entropy adds the
+endpoint marginal term `log P₀(z₀) − log P_τ(z_τ)`. -/
 theorem path_telescope (c : ℝ) (V : ℕ → ℝ) (dF : ℕ → ℝ) (L : ℕ → ℝ)
     (h : ∀ j, L j = c * dF j + (V (j + 1) - V j)) (m : ℕ) :
     ∑ j ∈ range m, L j = c * ∑ j ∈ range m, dF j + (V m - V 0) := by
@@ -170,7 +174,7 @@ theorem path_telescope (c : ℝ) (V : ℕ → ℝ) (dF : ℕ → ℝ) (L : ℕ �
 
 /-! ## Unit mass ledger -/
 
-/-- Edge types of the unified network (compositional and template). -/
+/-- Mass-ledger events. The proofreading label is one net conversion of fuel to waste. -/
 inductive Edge
   | birth | unitLoss | pairLoss | pairIn | mirrorXY | mirrorYX
   | incorporate | depolymerize | hydrolyze | ligate | proofreadPass
@@ -198,7 +202,9 @@ def Edge.dW : Edge → ℤ
 theorem edge_mass (e : Edge) : e.dF = e.dB + e.dW := by
   cases e <;> rfl
 
-/-- **Sample-path mass ledger**: on every path, `J_F = ΔB + J_W`. -/
+/-- **Unit-mass ledger.** On every finite list of encoded `Edge` events the increments sum to
+`J_F = ΔB + J_W`, where `ΔB` counts resident molecules and strand units. The single net
+proofreading event has `(dF,dB,dW) = (1,0,1)`. -/
 theorem path_mass (L : List Edge) :
     (L.map Edge.dF).sum = (L.map Edge.dB).sum + (L.map Edge.dW).sum := by
   induction L with

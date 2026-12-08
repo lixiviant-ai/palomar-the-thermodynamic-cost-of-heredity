@@ -129,7 +129,8 @@ theorem proofreading_work_floor {n G b L κ : ℝ} (hκ : 0 < κ) (hn : 0 ≤ n)
   have : n * Real.log G ≤ n * (κ * Real.log b) := mul_le_mul_of_nonneg_left hcap hn
   nlinarith
 
-/-- Near equilibrium the stage count diverges: with gain `G ≤ b`, `n ≥ L / log b`. -/
+/-- If `1 < G ≤ b`, `L ≥ 0` and `L ≤ n log G`, then `n ≥ L/log b`. For a fixed positive
+target log gain `L > 0`, this lower bound tends to infinity as `b ↓ 1` (`stages_bound_tendsto`). -/
 theorem stages_diverge {n G b L : ℝ} (hG : 1 < G) (hGb : G ≤ b) (hL : 0 ≤ L)
     (h : L ≤ n * Real.log G) : L / Real.log b ≤ n := by
   have hb : 1 < b := lt_of_lt_of_le hG hGb

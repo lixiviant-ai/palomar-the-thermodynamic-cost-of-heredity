@@ -117,8 +117,9 @@ theorem stages_bound_tendsto {L : ℝ} (hL : 0 < L) :
   filter_upwards with b
   rw [div_eq_mul_inv]
 
-/-- **The pump approaches the floor.** For `ℓ > 0`, the deficit `ℓ(b − 1)/(ℓ + χ)` tends to `0` as
-the pump rate `χ → ∞`. -/
+/-- For fixed interconversion rate `ℓ > 0` and bath ratio `b > 0`,
+`ℓ(b − 1)/(ℓ + χ) → 0` as the pump rate `χ → ∞`. Thus the supplied concentration
+ratio tends to `b`. The paper's argument about dissipation uses additional flux information. -/
 theorem pump_gap_tendsto {ell b : ℝ} :
     Tendsto (fun chi : ℝ => ell * (b - 1) / (ell + chi)) atTop (𝓝 0) :=
   tendsto_const_nhds.div_atTop (tendsto_atTop_add_const_left atTop ell tendsto_id)

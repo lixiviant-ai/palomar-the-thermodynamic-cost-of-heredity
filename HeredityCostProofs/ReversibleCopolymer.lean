@@ -90,7 +90,8 @@ theorem ep_per_unit_nonneg {ι : Type*} (s : Finset ι) (p nu : ι → ℝ) {v :
   have := div_nonneg hv (hnu i hi).le
   linarith
 
-/-- Quasistatic limit: at `v = 0` the entropy production per unit vanishes. -/
+/-- For a finite distribution with strictly positive removal rate `ν_i` on its support,
+the entropy production per incorporated unit at zero velocity is `Σ_i p_i log(1 + 0/ν_i) = 0`. -/
 theorem ep_per_unit_zero {ι : Type*} (s : Finset ι) (p nu : ι → ℝ) :
     ∑ i ∈ s, p i * Real.log (1 + 0 / nu i) = 0 := by
   simp
@@ -198,9 +199,9 @@ theorem proofreading_tax {ι : Type*} (s : Finset ι) (x : ι → ℝ) {s0 : ℝ
   rw [Real.log_prod hpos, ← Finset.sum_neg_distrib, Finset.mul_sum]
   exact Finset.sum_le_sum fun i hi => proofreading_tax_stage hs (hx0 i hi) (hx1 i hi)
 
-/-- Corollary: if the pipeline must reach total gain `G ≥ 1` (log-gain `L = log G`), correct
-survival satisfies `(s0 - 1) * (-log S) ≥ log G`, i.e. incorporations per accepted correct unit
-`1/S ≥ G^{1/(s0-1)}`. -/
+/-- If `s₀ > 1` and `log G ≤ (s₀ − 1)(−log S)`, then `log(1/S) ≥ log G/(s₀ − 1)`.
+For a positive kept fraction `0 < S ≤ 1` and positive gain `G = X/s₀ > 0`, the cost
+`1/S` in correct monomers incorporated per accepted correct monomer is at least `G^(1/(s₀ − 1))`. -/
 theorem proofreading_cost_floor {S G s0 : ℝ} (hs : 1 < s0)
     (h : Real.log G ≤ (s0 - 1) * (-Real.log S)) :
     Real.log G / (s0 - 1) ≤ Real.log (1 / S) := by

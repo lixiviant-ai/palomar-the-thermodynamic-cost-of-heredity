@@ -46,9 +46,9 @@ theorem one_le_sqrt_of {x : ℝ} (h : 1 ≤ x) : 1 ≤ √x := by
   have := Real.sqrt_le_sqrt h
   rwa [Real.sqrt_one] at this
 
-/-- Wegscheider condition: the cycle "bind fuel (rate `b k`), discard to waste (rate `d`)"
-against "re-attach waste (rate `dm`), release (rate `u`)" has ratio `b`. This forces
-`dm = (k/u) d`. -/
+/-- **Reattachment under cycle balance.** Assume the binding/discard cycle and its
+reattachment/release reverse obey `(b k)d = b(d⁻ u)`. With `b ≠ 0` and `u ≠ 0` this
+forces the reattachment rate `d⁻ = (k/u)d`. -/
 theorem reattach_forced {b k u d dm : ℝ} (hb : b ≠ 0) (hu : u ≠ 0)
     (h : (b * k) * d = b * (dm * u)) : dm = k / u * d := by
   have h1 : k * d = dm * u := by

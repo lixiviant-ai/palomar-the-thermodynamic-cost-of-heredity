@@ -193,10 +193,10 @@ theorem K_lt_two_c {h ell p : ℝ} (hh : 1 < h) (hp : 0 < p) (hl : 0 ≤ ell)
   rw [e]
   nlinarith
 
-/-- **Unique optimum, algebraic core.** Write `w(u) = ln(u + c)(1 + K/u)`; `w'(u) = 0` iff
-`g(u) := u(u+K) − K(u+c) ln(u+c) = 0`, and `g'(u) = 2u − K ln(u+c)`. At any zero,
-`g'(u) = u(u + 2c − K)/(u + c) > 0` because `K < 2c`. A continuous function whose slope is
-positive at every zero has at most one zero (Appendix B), so `λ*` is unique. -/
+/-- Write `u = λ`, `K = η`, `c = 2ℓ + p`. For `u, c > 0`, the work
+`w(u) = (1 + K/u) log(u + c)` has derivative `w′(u) = F(u)/(u²(u + c))`, where
+`F(u) = u(u + K) − K(u + c) log(u + c)`. Critical points satisfy `F(u) = 0`. At each
+such point with `K < 2c` the checked inequality gives `F′(u) = 2u − K log(u + c) > 0`. -/
 theorem slope_pos_at_critical {u K c L : ℝ} (hu : 0 < u) (hc : 0 < c) (hK : K < 2 * c)
     (hzero : u * (u + K) = K * (u + c) * L) : 0 < 2 * u - K * L := by
   have huc : 0 < u + c := by linarith

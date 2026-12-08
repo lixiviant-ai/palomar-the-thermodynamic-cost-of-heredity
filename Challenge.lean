@@ -26,9 +26,9 @@ activity ratio `b`, so every reaction that turns one `F` into one `W` carries fr
 
 The seven sections follow the paper.
 
-* Section 1, *the unified ledger*: edge balance of every reaction type, the cycle
-  condition, the pathwise identity, the unit-mass ledger, the ensemble identity on a finite
-  path law and its boundary term.
+* Section 1, *the unified ledger*: five forward/reverse weight-ratio identities, the cycle product
+  under stepwise balance, the pathwise medium entropy and mass accounting for the encoded
+  events. Total entropy includes the change in stochastic system entropy on a finite path law.
 * Section 2, *composition*: fuel per inherited molecule on the growing polarized ray, its
   divergence in slow growth, the drive floor, the uniqueness of the optimal growth rate and
   the copy budget of a mission.
@@ -40,8 +40,8 @@ The seven sections follow the paper.
   and the stage-count and work floors.
 * Section 5, *the horizon*: a fuel-budgeted compositional mission and a neutral
   discard-template lower bound at the same risk. Selection has a separate one-copy criterion.
-* Section 6, *holding a bit*: the holding floor for any network, its sharpness, the
-  crossover algebra and exact witnesses.
+* Section 6, *holding a bit*: the interconversion floor under the finite-network hypotheses, the
+  pump concentration-ratio limit, the crossover algebra and exact witnesses.
 * Section 7, *laboratory formulas*: Eigen's length, the odds that selection requires and
   the per-competitor odds of a four-letter alphabet, and the stoichiometric floor.
 
@@ -58,6 +58,7 @@ The following parts of the paper are not formalized:
 * the companion's fixed-time, one-division return estimate for prepared newborns.
   Section 5 takes this as input and constructs the finite-budget mission;
   the finer fluid work coefficient remains outside Lean;
+* the separate dissipation argument for sharpness of the holding floor in the pump model;
 * the least work at a required contrast, which is a numerical optimum;
 * the composition of proofreading stages. The stage-count and work floors take as a
   hypothesis that `n` stages reach odds at most `s₀ G*^n`.
@@ -73,10 +74,12 @@ open Real Finset Filter Topology
 
 /-! ## Section 1. The unified ledger (Theorem 1, Proposition 2) -/
 
-/-- Stationary weight `Π = n!/(D^n x! y! R)` of a compartment state with `n` resident
+/-- Reference weight `Π = n!/(D^n x! y! R)` of a compartment state with `n` resident
 molecules, written for the slot `(x, y)` that an event changes. The constant `R > 0` collects
 the factorials of all other slots, so the statements hold for any number of slots. The
-dilution `D` is the paper's `p`. -/
+dilution `D > 0` is the paper's `p`. At unit bath ratio, if all allowed reversible edges obey
+the balance law, these weights satisfy detailed balance. A finite normalizer is needed for an
+equilibrium probability law. -/
 noncomputable def piC (D : ℝ) (n x y : ℕ) (R : ℝ) : ℝ :=
   (n.factorial : ℝ) / (D ^ n * ((x.factorial : ℝ) * (y.factorial : ℝ) * R))
 
@@ -115,25 +118,27 @@ theorem hydrolysis_balance (l K P : ℝ) (hl : l ≠ 0) (hK : K ≠ 0) (hP : P �
     l / (l * K) = P / (P * K) := by
   sorry
 
-/-- **Cycle condition.** Suppose every step `j` of a path has forward/reverse ratio
-`b^{dF_j} Π(z_{j+1})/Π(z_j)` with non-zero weights, and the path closes (`Π(z_m) = Π(z_0)`). Then
-the product of the ratios is `b` to the power of the net fuel. At `b = 1` it is one. -/
+/-- **Cycle condition.** For `b ≠ 0` and nonzero reference weights, suppose each step has
+forward/reverse rate ratio `b^(dF_j) Π(z_{j+1})/Π(z_j)`. If the endpoint weights agree,
+the product of the ratios is `b^(Σ dF_j)`. At `b = 1` that product is one. -/
 theorem cycle_ratio_product (b : ℝ) (hb : b ≠ 0) (P : ℕ → ℝ) (hP : ∀ j, P j ≠ 0)
     (dF : ℕ → ℤ) (ratio : ℕ → ℝ)
     (h : ∀ j, ratio j = b ^ (dF j) * (P (j + 1) / P j)) (m : ℕ) (hcl : P m = P 0) :
     ∏ j ∈ range m, ratio j = b ^ (∑ j ∈ range m, dF j) := by
   sorry
 
-/-- **Pathwise ledger.** Suppose each jump's log ratio is
-`c · dF_j + V(z_{j+1}) − V(z_j)`, as for `c = log b` and `V = log Π`. Then the entropy production
-of every path of `m` jumps is `c J_F + V(z_m) − V(z_0)`. -/
+/-- **Medium entropy on a path.** Suppose each jump's log forward/reverse rate ratio is
+`c dF_j + V(z_{j+1}) − V(z_j)`. Their sum over `m` jumps is `c J_F + V(z_m) − V(z_0)`.
+For `c = log b` and `V = log Π` this is medium entropy production. Total entropy adds the
+endpoint marginal term `log P₀(z₀) − log P_τ(z_τ)`. -/
 theorem path_telescope (c : ℝ) (V : ℕ → ℝ) (dF : ℕ → ℝ) (L : ℕ → ℝ)
     (h : ∀ j, L j = c * dF j + (V (j + 1) - V j)) (m : ℕ) :
     ∑ j ∈ range m, L j = c * ∑ j ∈ range m, dF j + (V m - V 0) := by
   sorry
 
-/-- Reaction types of the joint network: the compositional reactions, template
-incorporation and removal, hydrolysis and ligation, and a proofreading discard. -/
+/-- Events in the mass ledger. The label `proofreadPass` records one net conversion of fuel
+to waste with zero change in built material. Binding, release and reattachment within that
+cycle have no separate labels. -/
 inductive Edge
   | birth | unitLoss | pairLoss | pairIn | mirrorXY | mirrorYX
   | incorporate | depolymerize | hydrolyze | ligate | proofreadPass
@@ -157,8 +162,9 @@ def Edge.dW : Edge → ℤ
   | .mirrorXY => 0 | .mirrorYX => 0 | .incorporate => 0 | .depolymerize => 0
   | .hydrolyze => 1 | .ligate => -1 | .proofreadPass => 1
 
-/-- **Unit-mass ledger.** On every finite sequence of reactions, net fuel consumed
-equals net built material plus net waste released: `J_F = ΔB + J_W`. -/
+/-- **Unit-mass ledger.** On every finite list of encoded `Edge` events the increments sum to
+`J_F = ΔB + J_W`, where `ΔB` counts resident molecules and strand units. The single net
+proofreading event has `(dF,dB,dW) = (1,0,1)`. -/
 theorem path_mass (L : List Edge) :
     (L.map Edge.dF).sum = (L.map Edge.dB).sum + (L.map Edge.dW).sum := by
   sorry
@@ -203,8 +209,9 @@ theorem relEnt_ge_neg_log {S : Type*} (A : Finset S) (P Pi : S → ℝ) (hP : �
     (hZ : ∑ x ∈ A, Pi x ≤ Z) : -Real.log Z ≤ relEnt A P Pi := by
   sorry
 
-/-- The stationary weights `n! p^{−n}/(x! (n−x)!)` of one compositional slot sum
-to `(2/p)^n` over the level `x + y = n`. So the normalizer `Σ_n (2/p)^n` is finite when `p > 2`. -/
+/-- For dilution `p > 0` and count `n ≥ 0`, the one-slot reference weights
+`n! p^(−n)/(x! (n−x)!)` sum to `(2/p)^n` over `x + y = n`. The geometric normalizer
+`Σ_n (2/p)^n` converges for `p > 2`. -/
 theorem level_weight_sum (p : ℝ) (n : ℕ) :
     ∑ x ∈ Finset.range (n + 1),
         (n.factorial : ℝ) / ((x.factorial : ℝ) * ((n - x).factorial : ℝ)) * (p ^ n)⁻¹ =
@@ -280,9 +287,10 @@ theorem K_lt_two_c {h ell p : ℝ} (hh : 1 < h) (hp : 0 < p) (hl : 0 ≤ ell)
     eta h ell p < 2 * (2 * ell + p) := by
   sorry
 
-/-- Write `u = λ`, `K = η`, `c = 2ℓ + p` and `L = log(u + c)`. At any zero of
-`u(u + K) − K(u + c)L` with `u, c > 0` and `K < 2c`, the derivative `2u − K L` of that function is
-positive. The critical points of the work `φ log b` in `λ` are the zeros of this function. -/
+/-- Write `u = λ`, `K = η`, `c = 2ℓ + p`. For `u, c > 0`, the work
+`w(u) = (1 + K/u) log(u + c)` has derivative `w′(u) = F(u)/(u²(u + c))`, where
+`F(u) = u(u + K) − K(u + c) log(u + c)`. Critical points satisfy `F(u) = 0`. At each
+such point with `K < 2c` the checked inequality gives `F′(u) = 2u − K log(u + c) > 0`. -/
 theorem slope_pos_at_critical {u K c L : ℝ} (hu : 0 < u) (hc : 0 < c) (hK : K < 2 * c)
     (hzero : u * (u + K) = K * (u + c) * L) : 0 < 2 * u - K * L := by
   sorry
@@ -308,9 +316,10 @@ theorem ell_zero_symmetry (C lam p : ℝ) :
 theorem benchmark_eta_phi : eta 3 (1 / 8) 4 = 9 / 8 ∧ phi 3 (1 / 8) 4 (3 / 4) = 5 / 2 := by
   sorry
 
-/-- **Copy budget of a mission.** If `k T 2^{−(2M + 1/k)} ≤ L` with
-`k, T, L > 0`, then `M ≥ (log₂(k T/L) − 1/k)/2`. With `L = −log(1 − δ)` this is the minimal number
-of molecules per bit for a `k`-bit word kept over `T` divisions at risk `δ`. -/
+/-- **Necessary copy number.** For `k, T, L > 0`, assume the companion inequality
+`k T 2^(−(2M + 1/k)) ≤ L`. Then `M ≥ (log₂(k T/L) − 1/k)/2`. With `L = −log(1 − δ)`
+and the companion's risk range `0 < δ ≤ 1/2`, this is a necessary lower bound on
+molecules per bit. Attainment at that copy number is a separate question. -/
 theorem mission_copy_necessity {k T M L : ℝ} (hk : 0 < k) (hT : 0 < T) (hL : 0 < L)
     (h : k * T * (2 : ℝ) ^ (-(2 * M + 1 / k)) ≤ L) :
     (Real.logb 2 (k * T / L) - 1 / k) / 2 ≤ M := by
@@ -346,7 +355,8 @@ theorem ep_per_unit_nonneg {ι : Type*} (s : Finset ι) (p nu : ι → ℝ) {v :
     0 ≤ ∑ i ∈ s, p i * Real.log (1 + v / nu i) := by
   sorry
 
-/-- The entropy production per incorporated unit vanishes at `v = 0`. -/
+/-- For a finite distribution with strictly positive removal rate `ν_i` on its support,
+the entropy production per incorporated unit at zero velocity is `Σ_i p_i log(1 + 0/ν_i) = 0`. -/
 theorem ep_per_unit_zero {ι : Type*} (s : Finset ι) (p nu : ι → ℝ) :
     ∑ i ∈ s, p i * Real.log (1 + 0 / nu i) = 0 := by
   sorry
@@ -386,9 +396,9 @@ theorem proofreading_tax {ι : Type*} (s : Finset ι) (x : ι → ℝ) {s0 : ℝ
       (s0 - 1) * (-Real.log (∏ i ∈ s, (1 - x i))) := by
   sorry
 
-/-- If `log G ≤ (s₀ − 1)(−log S)` with `s₀ > 1`, then
-`log(1/S) ≥ log G/(s₀ − 1)`. With total gain `G = X/s₀` and kept fraction `S`, at least
-`(X/s₀)^{1/(s₀ − 1)}` correct monomers are incorporated per accepted one. -/
+/-- If `s₀ > 1` and `log G ≤ (s₀ − 1)(−log S)`, then `log(1/S) ≥ log G/(s₀ − 1)`.
+For a positive kept fraction `0 < S ≤ 1` and positive gain `G = X/s₀ > 0`, the cost
+`1/S` in correct monomers incorporated per accepted correct monomer is at least `G^(1/(s₀ − 1))`. -/
 theorem proofreading_cost_floor {S G s0 : ℝ} (hs : 1 < s0)
     (h : Real.log G ≤ (s0 - 1) * (-Real.log S)) :
     Real.log G / (s0 - 1) ≤ Real.log (1 / S) := by
@@ -473,9 +483,9 @@ theorem sharp_stage_cap_sb {s b t : ℝ} (hs : 1 ≤ s) (hb : 1 ≤ b) (ht : 0 �
       ((1 + √s * √b) / (√s + √b)) ^ 2 := by
   sorry
 
-/-- In the balanced stage, the cycle "bind fuel (rate `b k`), discard to waste
-(rate `d`)" against "re-attach waste (rate `d⁻`), release (rate `u`)" has ratio `b`. For `b ≠ 0`
-and `u ≠ 0` this forces `d⁻ = (k/u) d`. -/
+/-- **Reattachment under cycle balance.** Assume the binding/discard cycle and its
+reattachment/release reverse obey `(b k)d = b(d⁻ u)`. With `b ≠ 0` and `u ≠ 0` this
+forces the reattachment rate `d⁻ = (k/u)d`. -/
 theorem reattach_forced {b k u d dm : ℝ} (hb : b ≠ 0) (hu : u ≠ 0)
     (h : (b * k) * d = b * (dm * u)) : dm = k / u * d := by
   sorry
@@ -572,7 +582,8 @@ theorem stages_needed {n G L : ℝ} (hG : 1 < G) (h : L ≤ n * Real.log G) :
     L / Real.log G ≤ n := by
   sorry
 
-/-- If also `G ≤ b` and `L ≥ 0`, then `n ≥ L/log b`, which diverges as `b ↓ 1`. -/
+/-- If `1 < G ≤ b`, `L ≥ 0` and `L ≤ n log G`, then `n ≥ L/log b`. For a fixed positive
+target log gain `L > 0`, this lower bound tends to infinity as `b ↓ 1` (`stages_bound_tendsto`). -/
 theorem stages_diverge {n G b L : ℝ} (hG : 1 < G) (hGb : G ≤ b) (hL : 0 ≤ L)
     (h : L ≤ n * Real.log G) : L / Real.log b ≤ n := by
   sorry
@@ -770,8 +781,9 @@ theorem network_holding_floor {S : Type*} (A : Finset S) (P : S → ℝ) (X Y : 
           Real.log ((ℓ * X i * P i) / (ℓ * Y (mv i) * P (mv i))) := by
   sorry
 
-/-- In contrast form, with `E X = n(1 + r)/2` and `E Y = n(1 − r)/2` (`n > 0`,
-`r < 1`), the floor `(E X − E Y) log(E X/E Y)` equals `n r log((1 + r)/(1 − r)) = 2 n r artanh r`. -/
+/-- For `n > 0` and `−1 < r < 1` both means `E X = n(1 + r)/2` and `E Y = n(1 − r)/2`
+are positive. Then `(E X − E Y) log(E X/E Y) = n r log((1 + r)/(1 − r))`. In ordinary
+real notation the right side is `2 n r artanh r`. -/
 theorem contrast_form {n r : ℝ} (hn : 0 < n) (hr1 : r < 1) :
     (n * (1 + r) / 2 - n * (1 - r) / 2) * Real.log ((n * (1 + r) / 2) / (n * (1 - r) / 2)) =
       n * r * Real.log ((1 + r) / (1 - r)) := by
@@ -789,13 +801,15 @@ theorem zero_fuel_survival {S D0 D1 R τ c : ℝ} (hR : 0 < R) (hW : 0 = S + D1 
     (hS : R * τ ≤ S) (hD : -c ≤ D1) : τ ≤ (D0 + c) / R := by
   sorry
 
-/-- **Sharpness.** The pump `Y + F ⇌ X + W` at rate `χ > 0` with interconversion `ℓ > 0`
-holds `X/Y = (ℓ + χ b)/(ℓ + χ)`, which falls short of `b` by `ℓ (b − 1)/(ℓ + χ)`. -/
+/-- For the supplied pump concentration ratio `X/Y = (ℓ + χ b)/(ℓ + χ)` with
+`ℓ, χ > 0`, the signed gap `b − X/Y` equals `ℓ(b − 1)/(ℓ + χ)`. -/
 theorem pump_gap {ell kappa b : ℝ} (hl : 0 < ell) (hk : 0 < kappa) :
     b - (ell + kappa * b) / (ell + kappa) = ell * (b - 1) / (ell + kappa) := by
   sorry
 
-/-- The shortfall `ℓ (b − 1)/(ℓ + χ)` tends to `0` as the pump rate `χ → ∞`. -/
+/-- For fixed interconversion rate `ℓ > 0` and bath ratio `b > 0`,
+`ℓ(b − 1)/(ℓ + χ) → 0` as the pump rate `χ → ∞`. Thus the supplied concentration
+ratio tends to `b`. The paper's argument about dissipation uses additional flux information. -/
 theorem pump_gap_tendsto {ell b : ℝ} :
     Tendsto (fun chi : ℝ => ell * (b - 1) / (ell + chi)) atTop (𝓝 0) := by
   sorry
@@ -852,8 +866,9 @@ theorem selection_odds_bracket {ε σ : ℝ} (L : ℕ) (hε0 : 0 < ε) (hε1 : �
       (1 ≤ σ * (1 - ε) ^ L → (L : ℝ) / Real.log σ - 1 ≤ (1 - ε) / ε) := by
   sorry
 
-/-- **Four letters.** If the error `ε` is shared equally by three competitors,
-the odds against each competitor are three times the aggregate odds. -/
+/-- **Four letters.** When a positive error probability `0 < ε ≤ 1` is shared equally by
+three competitors, the finite odds against each competitor are `(1 − ε)/(ε/3)`,
+three times the aggregate correct-to-error odds `(1 − ε)/ε`. -/
 theorem per_competitor_odds (ε : ℝ) : (1 - ε) / (ε / 3) = 3 * ((1 - ε) / ε) := by
   sorry
 
